@@ -1,362 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atul Singh</title>
-<meta name="description" content="Atul Singh is building his corner of the internet. Portfolio coming soon.">
-<meta name="theme-color" content="#020b1d">
-<meta property="og:title" content="Atul Singh">
-<meta property="og:description" content="Building my corner of the internet. Portfolio coming soon.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020b1d'/%3E%3Cpath d='M32 12 14 52h9l3.5-9h11L41 52h9L32 12zm0 17 4 10h-8l4-10z' fill='%237ff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Yuji+Boku&display=swap" rel="stylesheet">
-<style>
-  :root {
-    color-scheme: dark;
-    --ink: #f4fbff;
-    --ice: #7ff0ff;
-    --blue: #3b82f6;
-    --night: #020b1d;
-    --mx: 50%;
-    --my: 40%;
-    --px: .5;
-    --py: .5;
-    --pad: clamp(1.25rem, 4vw, 3rem);
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink);
-    background: linear-gradient(180deg, #a3cbeb 0%, #4b7aab 36%, #0a1c3a 68%, var(--night) 100%);
-    overflow: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  [hidden] { display: none !important; }
-  .glow {
-    position: fixed; inset: 0; pointer-events: none;
-    background: radial-gradient(circle 38vmax at var(--mx) var(--my), rgba(127,240,255,.32), rgba(59,130,246,.14) 45%, transparent 70%);
-    mix-blend-mode: screen;
-  }
-  .grain {
-    position: fixed; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-
-  main {
-    position: relative; z-index: 1;
-    min-height: 100%;
-    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
-    padding: max(2rem, env(safe-area-inset-top)) var(--pad) max(2.5rem, env(safe-area-inset-bottom));
-    pointer-events: none;
-  }
-
-  /* the name, with an x-ray lens that reveals it in Japanese */
-  .name {
-    --lx: 0px; --ly: 0px; --r: .5px;
-    position: relative; display: inline-block;
-    margin: -.4em 0 calc(1.5rem - .4em);
-    padding: .4em 0;
-    font-size: clamp(3.5rem, 16vw, 14rem);
-    font-weight: 700; line-height: 1; letter-spacing: -.045em;
-    white-space: nowrap;
-    pointer-events: auto; cursor: crosshair; touch-action: none;
-    -webkit-user-select: none; user-select: none;
-  }
-  .en {
-    display: inline-block;
-    /* extra bottom padding so the descender of the g is never clipped */
-    padding: .02em .08em .2em 0;
-    background: linear-gradient(180deg, #fff 0%, var(--ice) 48%, var(--blue) 100%);
-    background-size: 100% 170%;
-    background-position: 0 calc(var(--py) * 100%);
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent; -webkit-text-fill-color: transparent;
-    transform: translate3d(calc((var(--px) - .5) * -14px), calc((var(--py) - .5) * -10px), 0);
-  }
-  .lens {
-    position: absolute; left: 0; top: 0; pointer-events: none;
-    width: calc(var(--r) * 2); height: calc(var(--r) * 2);
-    transform: translate(calc(var(--lx) - var(--r)), calc(var(--ly) - var(--r)));
-    border-radius: 50%; opacity: 0;
-    border: 1.5px solid rgba(127,240,255,.85);
-    background:
-      repeating-linear-gradient(0deg, rgba(127,240,255,.08) 0 1px, transparent 1px 4px),
-      radial-gradient(circle at 50% 40%, #0d2f63 0%, #020b1d 78%);
-    box-shadow: 0 0 40px rgba(127,240,255,.35), inset 0 0 36px rgba(59,130,246,.45);
-  }
-  .lens::after {
-    content: "水の呼吸";
-    position: absolute; left: 50%; top: -1.7rem; transform: translateX(-50%);
-    font: 400 .95rem/1 "Yuji Boku", serif; letter-spacing: .12em; white-space: nowrap;
-    color: var(--ice); text-shadow: 0 0 10px rgba(127,240,255,.7);
-  }
-  .jp {
-    position: absolute; inset: 0; pointer-events: none; visibility: hidden;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 .03em;
-    font-family: "Yuji Boku", "Hiragino Mincho ProN", "Yu Mincho", serif;
-    font-size: .7em; font-weight: 400; line-height: 1; letter-spacing: 0;
-    filter: drop-shadow(0 0 .05em rgba(127,240,255,.85));
-    -webkit-mask-image: radial-gradient(circle calc(var(--r) * .97) at var(--lx) var(--ly), #000 98%, transparent 100%);
-            mask-image: radial-gradient(circle calc(var(--r) * .97) at var(--lx) var(--ly), #000 98%, transparent 100%);
-  }
-  /* seigaiha wave scales fill the glyphs, the pattern from Water Breathing */
-  .jp span {
-    color: transparent; -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: .02em var(--ice);
-    background:
-      repeating-radial-gradient(circle at 50% 100%, transparent 0 .08em, rgba(127,240,255,.95) .08em .105em) 0 0 / .46em .23em,
-      linear-gradient(180deg, #1b5fd1, #06214d);
-    -webkit-background-clip: text; background-clip: text;
-  }
-
-  .lede { margin: 0 0 .5rem; font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; max-width: 28ch; }
-  .meta { margin: 0; font-size: clamp(1rem, 1.6vw, 1.2rem); color: rgba(244,251,255,.78); max-width: 46ch; line-height: 1.5; }
-  .meta a {
-    pointer-events: auto; color: var(--ink); text-decoration: underline;
-    text-decoration-color: var(--ice); text-underline-offset: .22em; text-decoration-thickness: 1.5px;
-    transition: color .2s, text-decoration-color .2s;
-  }
-  .meta a:hover { color: var(--ice); }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; border-radius: 4px; }
-
-  /* time and place, top right */
-  .info {
-    position: fixed; z-index: 2; pointer-events: none;
-    top: max(1.5rem, env(safe-area-inset-top)); right: var(--pad);
-    text-align: right; font-size: .95rem; line-height: 1.45;
-    color: rgba(244,251,255,.82); font-variant-numeric: tabular-nums;
-    text-shadow: 0 1px 12px rgba(2,11,29,.45);
-  }
-  .info .time { color: #fff; font-weight: 600; font-size: 1.15rem; }
-
-  #tilt {
-    display: none; pointer-events: auto; position: fixed; z-index: 2;
-    top: max(1.25rem, env(safe-area-inset-top)); left: 1rem;
-    font: inherit; font-size: .9rem; color: var(--ink);
-    background: rgba(2,11,29,.55); border: 1px solid rgba(127,240,255,.5);
-    padding: .55rem .9rem; border-radius: 999px; backdrop-filter: blur(6px);
-  }
-  #tilt.show { display: block; }
-</style>
-</head>
-<body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<button id="tilt" type="button">Enable tilt</button>
-
-<div class="info">
-  <div class="time" id="time"></div>
-  <div>Chandigarh University, India</div>
-</div>
-
-<main>
-  <h1 class="name" id="name" aria-label="Atul Singh">
-    <span class="en" aria-hidden="true">Atul Singh</span>
-    <span class="lens" aria-hidden="true"></span>
-    <span class="jp" aria-hidden="true"><span>ア</span><span>トゥ</span><span>ル</span><span>・</span><span>シ</span><span>ン</span></span>
-  </h1>
-  <p class="lede">Building my corner of the internet.</p>
-  <p class="meta">Portfolio coming soon. Meanwhile, find my code on <a href="https://github.com/atul-2710" target="_blank" rel="noopener">GitHub</a> or connect on <a href="https://www.linkedin.com/in/atul-singh2710" target="_blank" rel="noopener">LinkedIn</a>.</p>
-</main>
-
-<script>
-(() => {
-  const cv = document.getElementById('bg');
-  const ctx = cv.getContext('2d');
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-  let W = 0, H = 0, dpr = 1, parts = [];
-  let tx = .5, ty = .4, px = .5, py = .4;   // input target and smoothed value, 0..1
-  let mouse = null;                          // pointer in screen pixels
-  let tiltX = 0, tiltY = 0, tiltOn = false;  // device tilt, -1..1
-
-  /* ---------- x-ray lens over the name ---------- */
-  const nm = document.getElementById('name');
-  const lens = nm.querySelector('.lens');
-  const jp = nm.querySelector('.jp');
-  let box = null, R = 120;
-  let lx = 0, ly = 0, lr = 0, tlx = 0, tly = 0, tr = 0;
-  let demo = false, demoStart = 0, interacted = false, lensIdle = true;
-  const DEMO_MS = 2000;
-
-  function measure() {
-    box = nm.getBoundingClientRect();
-    R = clamp(box.height * .55, 70, 170);
-  }
-  function aim(e) {
-    measure();
-    const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
-    if (inside) { interacted = true; demo = false; }
-    if (inside || !demo) {
-      tr = inside ? R : 0;
-      tlx = e.clientX - box.left;
-      tly = e.clientY - box.top;
-    }
-  }
-  function lensStep(now) {
-    if (demo) {
-      const p = (now - demoStart) / DEMO_MS;
-      if (p >= 1) { demo = false; tr = 0; }
-      else if (p > 0) {
-        tr = R * Math.pow(Math.sin(Math.PI * p), .6);
-        tlx = box.width * (.08 + .84 * p);
-        tly = box.height * (.5 + .1 * Math.sin(p * 7));
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Atul Singh</title>
+    <meta name="description" content="Atul Singh is building his corner of the internet. Portfolio coming soon." />
+    <meta name="theme-color" content="#020b1d" />
+    <meta property="og:title" content="Atul Singh" />
+    <meta property="og:description" content="Building my corner of the internet. Portfolio coming soon." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020b1d'/%3E%3Cpath d='M32 12 14 52h9l3.5-9h11L41 52h9L32 12zm0 17 4 10h-8l4-10z' fill='%237ff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f4fbff;
+        --ice: #7ff0ff;
+        --blue: #3b82f6;
+        --night: #020b1d;
+        --mx: 50%;
+        --my: 40%;
+        --px: 0.5;
+        --py: 0.5;
+        --pad: clamp(1.25rem, 4vw, 3rem);
       }
-    }
-    if (lensIdle && tr === 0 && lr < .5) return;
-    const k = reduce ? 1 : .18;
-    lx += (tlx - lx) * k; ly += (tly - ly) * k; lr += (tr - lr) * k;
-    const on = lr > 2;
-    lensIdle = !on && tr === 0;
-    nm.style.setProperty('--lx', lx.toFixed(1) + 'px');
-    nm.style.setProperty('--ly', ly.toFixed(1) + 'px');
-    nm.style.setProperty('--r', Math.max(lr, .5).toFixed(1) + 'px');
-    lens.style.opacity = on ? 1 : 0;
-    jp.style.visibility = on ? 'visible' : 'hidden';
-  }
-
-  /* ---------- particle field ---------- */
-  function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = clamp(Math.round(W * H / 14000), 28, 110);
-    parts = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-      z: .35 + Math.random() * .65,
-      r: 1 + Math.random() * 1.8
-    }));
-    measure();
-    if (reduce) frame();
-  }
-
-  function frame(now) {
-    now = now || performance.now();
-    px += (tx - px) * .08;
-    py += (ty - py) * .08;
-    root.style.setProperty('--px', px.toFixed(3));
-    root.style.setProperty('--py', py.toFixed(3));
-    root.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-    root.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-    lensStep(now);
-
-    ctx.clearRect(0, 0, W, H);
-    const ox = (px - .5) * -70, oy = (py - .5) * -70;
-    const pts = parts;
-
-    for (const p of pts) {
-      if (!reduce) {
-        p.x += p.vx + tiltX * .7 * p.z;
-        p.y += p.vy + tiltY * .7 * p.z;
-        if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
-        if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
       }
-      p.sx = p.x + ox * p.z;
-      p.sy = p.y + oy * p.z;
-      if (mouse && !reduce) {
-        const dx = p.sx - mouse.x, dy = p.sy - mouse.y, d = Math.hypot(dx, dy);
-        if (d < 150 && d > 0) { const f = (150 - d) * .025; p.x += dx / d * f; p.y += dy / d * f; }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
       }
-    }
+      body {
+        font-family:
+          "Schibsted Grotesk",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #a3cbeb 0%, #4b7aab 36%, #0a1c3a 68%, var(--night) 100%);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle 38vmax at var(--mx) var(--my), rgba(127, 240, 255, 0.32), rgba(59, 130, 246, 0.14) 45%, transparent 70%);
+        mix-blend-mode: screen;
+      }
+      .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.22;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
 
-    ctx.lineWidth = 1;
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      for (let j = i + 1; j < pts.length; j++) {
-        const b = pts[j], d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-        if (d < 125) {
-          ctx.strokeStyle = `rgba(160,225,255,${(1 - d / 125) * .28 * Math.min(a.z, b.z)})`;
-          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      main {
+        position: relative;
+        z-index: 1;
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: max(2rem, env(safe-area-inset-top)) var(--pad) max(2.5rem, env(safe-area-inset-bottom));
+        pointer-events: none;
+      }
+      h1 {
+        margin: 0 0 calc(1.5rem - 0.2em);
+        /* bottom padding keeps the descender of the g inside the gradient */
+        padding: 0.02em 0.08em 0.2em 0;
+        font-size: clamp(3.5rem, 16vw, 14rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+        background: linear-gradient(180deg, #fff 0%, var(--ice) 48%, var(--blue) 100%);
+        background-size: 100% 170%;
+        background-position: 0 calc(var(--py) * 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        transform: translate3d(calc((var(--px) - 0.5) * -14px), calc((var(--py) - 0.5) * -10px), 0);
+      }
+      .lede {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        max-width: 28ch;
+      }
+      .meta {
+        margin: 0;
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+        color: rgba(244, 251, 255, 0.78);
+        max-width: 46ch;
+        line-height: 1.5;
+      }
+      .meta a {
+        pointer-events: auto;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--ice);
+        text-underline-offset: 0.22em;
+        text-decoration-thickness: 1.5px;
+        transition:
+          color 0.2s,
+          text-decoration-color 0.2s;
+      }
+      .meta a:hover {
+        color: var(--ice);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      /* time, place and weather, top right */
+      .info {
+        position: fixed;
+        z-index: 2;
+        pointer-events: none;
+        top: max(1.5rem, env(safe-area-inset-top));
+        right: var(--pad);
+        text-align: right;
+        font-size: 0.95rem;
+        line-height: 1.45;
+        color: rgba(244, 251, 255, 0.82);
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 1px 12px rgba(2, 11, 29, 0.45);
+      }
+      .info .time {
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="info">
+      <div class="time" id="time"></div>
+      <div>Chandigarh University, India</div>
+      <div id="wx" hidden></div>
+    </div>
+
+    <main>
+      <h1>Atul Singh</h1>
+      <p class="lede">Building my corner of the internet.</p>
+      <p class="meta">
+        Portfolio coming soon. Meanwhile, find my code on <a href="https://github.com/atul-2710" target="_blank" rel="noopener">GitHub</a> or connect
+        on <a href="https://www.linkedin.com/in/atul-singh2710" target="_blank" rel="noopener">LinkedIn</a>.
+      </p>
+    </main>
+
+    <script>
+      ;(() => {
+        const cv = document.getElementById("bg")
+        const ctx = cv.getContext("2d")
+        const root = document.documentElement
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+
+        let W = 0,
+          H = 0,
+          dpr = 1,
+          parts = []
+        let tx = 0.5,
+          ty = 0.4,
+          px = 0.5,
+          py = 0.4 // input target and smoothed value, 0..1
+        let mouse = null // pointer in screen pixels
+        let tiltX = 0,
+          tiltY = 0,
+          tiltOn = false // device tilt, -1..1
+
+        /* ---------- particle field ---------- */
+        function resize() {
+          dpr = Math.min(devicePixelRatio || 1, 2)
+          W = innerWidth
+          H = innerHeight
+          cv.width = W * dpr
+          cv.height = H * dpr
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+          const n = clamp(Math.round((W * H) / 14000), 28, 110)
+          parts = Array.from({ length: n }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            z: 0.35 + Math.random() * 0.65,
+            r: 1 + Math.random() * 1.8
+          }))
+          if (reduce) frame()
         }
-      }
-      if (mouse) {
-        const d = Math.hypot(a.sx - mouse.x, a.sy - mouse.y);
-        if (d < 190) {
-          ctx.strokeStyle = `rgba(127,240,255,${(1 - d / 190) * .7})`;
-          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+
+        function frame() {
+          px += (tx - px) * 0.08
+          py += (ty - py) * 0.08
+          root.style.setProperty("--px", px.toFixed(3))
+          root.style.setProperty("--py", py.toFixed(3))
+          root.style.setProperty("--mx", (px * 100).toFixed(1) + "%")
+          root.style.setProperty("--my", (py * 100).toFixed(1) + "%")
+
+          ctx.clearRect(0, 0, W, H)
+          const ox = (px - 0.5) * -70,
+            oy = (py - 0.5) * -70
+          const pts = parts
+
+          for (const p of pts) {
+            if (!reduce) {
+              p.x += p.vx + tiltX * 0.7 * p.z
+              p.y += p.vy + tiltY * 0.7 * p.z
+              if (p.x < -20) p.x = W + 20
+              else if (p.x > W + 20) p.x = -20
+              if (p.y < -20) p.y = H + 20
+              else if (p.y > H + 20) p.y = -20
+            }
+            p.sx = p.x + ox * p.z
+            p.sy = p.y + oy * p.z
+            if (mouse && !reduce) {
+              const dx = p.sx - mouse.x,
+                dy = p.sy - mouse.y,
+                d = Math.hypot(dx, dy)
+              if (d < 150 && d > 0) {
+                const f = (150 - d) * 0.025
+                p.x += (dx / d) * f
+                p.y += (dy / d) * f
+              }
+            }
+          }
+
+          ctx.lineWidth = 1
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i]
+            for (let j = i + 1; j < pts.length; j++) {
+              const b = pts[j],
+                d = Math.hypot(a.sx - b.sx, a.sy - b.sy)
+              if (d < 125) {
+                ctx.strokeStyle = `rgba(160,225,255,${(1 - d / 125) * 0.28 * Math.min(a.z, b.z)})`
+                ctx.beginPath()
+                ctx.moveTo(a.sx, a.sy)
+                ctx.lineTo(b.sx, b.sy)
+                ctx.stroke()
+              }
+            }
+            if (mouse) {
+              const d = Math.hypot(a.sx - mouse.x, a.sy - mouse.y)
+              if (d < 190) {
+                ctx.strokeStyle = `rgba(127,240,255,${(1 - d / 190) * 0.7})`
+                ctx.beginPath()
+                ctx.moveTo(a.sx, a.sy)
+                ctx.lineTo(mouse.x, mouse.y)
+                ctx.stroke()
+              }
+            }
+          }
+          for (const p of pts) {
+            ctx.fillStyle = `rgba(220,248,255,${0.35 + p.z * 0.55})`
+            ctx.beginPath()
+            ctx.arc(p.sx, p.sy, p.r * p.z, 0, 6.2832)
+            ctx.fill()
+          }
+          if (!reduce) requestAnimationFrame(frame)
         }
-      }
-    }
-    for (const p of pts) {
-      ctx.fillStyle = `rgba(220,248,255,${.35 + p.z * .55})`;
-      ctx.beginPath(); ctx.arc(p.sx, p.sy, p.r * p.z, 0, 6.2832); ctx.fill();
-    }
-    if (!reduce) requestAnimationFrame(frame);
-  }
 
-  /* ---------- input ---------- */
-  function onPointer(e) {
-    mouse = { x: e.clientX, y: e.clientY };
-    if (!tiltOn) { tx = e.clientX / W; ty = e.clientY / H; }
-    aim(e);
-    if (reduce) frame();
-  }
-  addEventListener('pointermove', onPointer, { passive: true });
-  addEventListener('pointerdown', onPointer, { passive: true });
-  document.addEventListener('pointerleave', () => { mouse = null; tr = 0; });
-  addEventListener('pointerup', e => {
-    if (e.pointerType === 'touch') { mouse = null; tr = 0; if (reduce) frame(); }
-  });
+        /* ---------- cursor and touch ---------- */
+        function onPointer(e) {
+          mouse = { x: e.clientX, y: e.clientY }
+          if (!tiltOn) {
+            tx = e.clientX / W
+            ty = e.clientY / H
+          }
+          if (reduce) frame()
+        }
+        addEventListener("pointermove", onPointer, { passive: true })
+        addEventListener("pointerdown", onPointer, { passive: true })
+        document.addEventListener("pointerleave", () => {
+          mouse = null
+        })
+        addEventListener("pointerup", (e) => {
+          if (e.pointerType === "touch") mouse = null
+        })
 
-  // phone orientation
-  function onTilt(e) {
-    if (e.gamma == null || e.beta == null) return;
-    tiltOn = true;
-    tiltX = clamp(e.gamma / 35, -1, 1);
-    tiltY = clamp((e.beta - 45) / 35, -1, 1);
-    tx = .5 + tiltX * .5;
-    ty = .5 + tiltY * .5;
-  }
-  const btn = document.getElementById('tilt');
-  if (matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window) {
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      btn.classList.add('show');
-      btn.addEventListener('click', async () => {
-        try {
-          const r = await DeviceOrientationEvent.requestPermission();
-          if (r === 'granted') { addEventListener('deviceorientation', onTilt); btn.classList.remove('show'); }
-          else btn.textContent = 'Tilt blocked';
-        } catch (_) { btn.textContent = 'Tilt unavailable'; }
-      });
-    } else {
-      addEventListener('deviceorientation', onTilt);
-    }
-  }
+        /* ---------- phone tilt ---------- */
+        function onTilt(e) {
+          if (e.gamma == null || e.beta == null) return
+          tiltOn = true
+          tiltX = clamp(e.gamma / 35, -1, 1)
+          tiltY = clamp((e.beta - 45) / 35, -1, 1)
+          tx = 0.5 + tiltX * 0.5
+          ty = 0.5 + tiltY * 0.5
+        }
+        const startTilt = () => addEventListener("deviceorientation", onTilt)
+        if (matchMedia("(pointer: coarse)").matches && "DeviceOrientationEvent" in window) {
+          if (typeof DeviceOrientationEvent.requestPermission === "function") {
+            // iPhone: Safari only allows the permission prompt right after a tap,
+            // so ask on the first tap anywhere on the page
+            addEventListener(
+              "click",
+              async () => {
+                try {
+                  if ((await DeviceOrientationEvent.requestPermission()) === "granted") startTilt()
+                } catch (_) {}
+              },
+              { once: true }
+            )
+          } else {
+            startTilt() // Android and others: no prompt, on from the start
+          }
+        }
 
-  /* ---------- time at Chandigarh University ---------- */
-  const timeEl = document.getElementById('time');
-  const timeFmt = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Kolkata' });
-  let lastTime = '';
-  function tick() {
-    const t = timeFmt.format(new Date()) + ' IST';
-    if (t !== lastTime) { timeEl.textContent = t; lastTime = t; }
-  }
-  tick();
-  setInterval(tick, 1000);
+        /* ---------- time at Chandigarh University ---------- */
+        const timeEl = document.getElementById("time")
+        const timeFmt = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Kolkata" })
+        let lastTime = ""
+        function tick() {
+          const t = timeFmt.format(new Date()) + " IST"
+          if (t !== lastTime) {
+            timeEl.textContent = t
+            lastTime = t
+          }
+        }
+        tick()
+        setInterval(tick, 1000)
 
-  addEventListener('resize', resize);
-  resize();
-  if (!reduce) requestAnimationFrame(frame);
+        /* ---------- weather at Chandigarh University (Open-Meteo, no API key) ---------- */
+        const wxEl = document.getElementById("wx")
+        function wxText(c) {
+          if (c === 0) return "Clear"
+          if (c === 1) return "Mostly clear"
+          if (c === 2) return "Partly cloudy"
+          if (c === 3) return "Overcast"
+          if (c === 45 || c === 48) return "Fog"
+          if (c >= 51 && c <= 57) return "Drizzle"
+          if (c >= 61 && c <= 67) return "Rain"
+          if (c >= 71 && c <= 77) return "Snow"
+          if (c >= 80 && c <= 82) return "Rain showers"
+          if (c === 85 || c === 86) return "Snow showers"
+          if (c >= 95) return "Thunderstorm"
+          return ""
+        }
+        async function loadWeather() {
+          try {
+            const r = await fetch(
+              "https://api.open-meteo.com/v1/forecast?latitude=30.77&longitude=76.57&current=temperature_2m,weather_code&timezone=Asia%2FKolkata"
+            )
+            const d = (await r.json()).current
+            const label = wxText(d.weather_code)
+            wxEl.textContent = Math.round(d.temperature_2m) + "°C" + (label ? ", " + label : "")
+            wxEl.hidden = false
+          } catch (_) {
+            /* leave the weather line hidden if the request fails */
+          }
+        }
+        loadWeather()
+        setInterval(loadWeather, 15 * 60 * 1000)
 
-  // a short sweep on load so people know the name can be scanned
-  if (!reduce) {
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      measure();
-      if (!interacted) { demo = true; demoStart = performance.now() + 700; }
-    });
-  }
-})();
-</script>
-</body>
+        addEventListener("resize", resize)
+        resize()
+        if (!reduce) requestAnimationFrame(frame)
+      })()
+    </script>
+  </body>
 </html>
