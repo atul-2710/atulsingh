@@ -152,7 +152,7 @@ export function HomeSections() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex h-full flex-col gap-4 rounded-xl border bg-card p-6 hover:border-brand"
+                className="portfolio-card portfolio-card-interactive group flex h-full flex-col gap-4"
               >
                 <div className="flex items-center justify-between">
                   <Icon className="size-6 text-brand" aria-hidden="true" />
