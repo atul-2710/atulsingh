@@ -53,6 +53,7 @@ ROUTES=(
   "/opengraph-image"
   "/robots.txt"
   "/sitemap.xml"
+  "/lab/svd-image-compression"
 )
 
 for route in "${ROUTES[@]}"; do

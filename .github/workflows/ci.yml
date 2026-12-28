@@ -78,3 +78,5 @@ jobs:
             echo "Unexpected tracked environment file."
             exit 1
           fi
+      - name: Test Lab experiments
+        run: npm run test:lab

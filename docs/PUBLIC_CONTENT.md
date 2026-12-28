@@ -159,3 +159,55 @@ activity is automatically published.
 Future releases will introduce owner-authorized
 content editing through ATUL/OS and optional
 connected activity integrations.
+
+## Lab and Experiments
+
+The Lab provides a collection of small engineering
+experiments, prototypes and mathematical explorations.
+
+Routes:
+
+- /lab
+- /lab/svd-image-compression
+
+Experiment metadata is maintained in:
+
+- src/lib/config/lab.ts
+
+Interactive experiments are clearly distinguished
+from planned concepts.
+
+### Initial Experiments
+
+- Atmospheric Particle Field
+- SVD Image Compression
+
+### SVD Demonstration
+
+The SVD experiment illustrates low-rank matrix
+approximation using a synthetic grayscale image
+with known singular vectors.
+
+Features:
+
+- Interactive rank selection
+- Original and reconstructed image comparison
+- Retained matrix energy
+- Reconstruction RMSE
+- Theoretical scalar parameter comparison
+
+The experiment executes entirely in the browser.
+
+No image uploads, external services or private
+database access are involved.
+
+Parameter counts do not represent actual
+compressed file sizes.
+
+### Future Experiments
+
+- IoT Monitoring Simulator
+- AI Playground
+
+The Lab is statically generated. Individual
+experiments may contain client-side interactions.

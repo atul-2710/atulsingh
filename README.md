@@ -100,7 +100,7 @@ until the replacement is ready.
 - [Accessibility](docs/ACCESSIBILITY.md)
 - [Performance](docs/PERFORMANCE.md)
 - [Public Content Strategy](docs/PUBLIC_CONTENT.md)
-
+- [Lab Architecture](docs/LAB.md)
 ## Development Workflow
 
 All foundation development takes place through
