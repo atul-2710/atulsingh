@@ -12,7 +12,7 @@ const formatter = new Intl.DateTimeFormat("en-IN", {
 });
 
 function subscribeClock(callback: () => void) {
-  const timer = window.setInterval(callback, 1000);
+  const timer = window.setInterval(callback, 5000);
   return () => window.clearInterval(timer);
 }
 
@@ -27,7 +27,7 @@ export function LandingInfo() {
     <div className={styles.info}>
       <div className={styles.time}>{time}</div>
       <div>Chandigarh University, India</div>
-      {weather && <div>{weather}</div>}
+      <div>{weather ?? "\u00a0"}</div>
     </div>
   );
 }

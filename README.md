@@ -37,6 +37,8 @@ until the replacement is ready.
 - [Design System](docs/DESIGN_SYSTEM.md)
 - [Data Integration](docs/DATA_INTEGRATION.md)
 - [SEO and Metadata](docs/SEO.md)
+- [Accessibility](docs/ACCESSIBILITY.md)
+- [Performance](docs/PERFORMANCE.md)
 
 ## Development Workflow
 

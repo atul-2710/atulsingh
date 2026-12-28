@@ -13,8 +13,10 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 export function useParticleField(
   sceneRef: RefObject<HTMLDivElement | null>,
   canvasRef: RefObject<HTMLCanvasElement | null>,
+  enabled = true,
 ) {
   useEffect(() => {
+    if (!enabled) return;
     const scene = sceneRef.current;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
@@ -275,5 +277,5 @@ export function useParticleField(
       coarse.removeEventListener("change", onPointerTypeChange);
       for (const property of ["--px", "--py", "--mx", "--my"]) root.style.removeProperty(property);
     };
-  }, [sceneRef, canvasRef]);
+  }, [sceneRef, canvasRef, enabled]);
 }
