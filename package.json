@@ -13,7 +13,8 @@
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "audit": "bash scripts/audit.sh",
     "audit:summary": "node scripts/audit-summary.mjs",
-    "test:smoke": "bash scripts/smoke-test.sh"
+    "test:smoke": "bash scripts/smoke-test.sh",
+    "test:lab": "node --test tests/svd.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
