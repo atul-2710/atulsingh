@@ -111,3 +111,20 @@ Markdown rendering will be introduced in
 the Work and Insights implementation issues.
 
 Raw HTML will not be enabled.
+
+## Article Data Integration
+
+getArticleCards(limit) retrieves lightweight
+published article metadata.
+
+Records without Markdown bodies are excluded
+from article listings.
+
+getPublicationBySlug("article", slug) retrieves
+complete article content.
+
+Project and article retrieval remain isolated
+through the publication kind field.
+
+No additional database privileges or schema
+changes are required.

@@ -85,3 +85,40 @@ before their visibility is enabled.
 
 The authenticated publishing studio remains
 planned for v0.3.
+
+## Insights and Technical Articles
+
+Insights provides an editorial collection of
+technical articles and engineering reflections.
+
+Articles are available at /insights.
+
+Individual articles are rendered through
+/insights/[slug].
+
+Article listings contain lightweight publication
+summaries, publication dates and topic tags.
+
+Article detail pages include:
+
+- Author information
+- Publication date
+- Estimated reading time
+- Topic tags
+- Markdown content
+- Article-specific SEO metadata
+- BlogPosting structured data
+
+Reading time is estimated at 200 words per
+minute, excluding fenced code blocks.
+
+The shared Markdown renderer disables raw HTML
+and remote images.
+
+Only approved public content is accessible.
+
+Search indexing remains disabled until the
+production launch.
+
+Article authoring and editing through ATUL/OS
+remain planned for v0.3.
