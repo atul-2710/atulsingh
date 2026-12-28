@@ -34,6 +34,7 @@ until the replacement is ready.
 - [Roadmap](docs/ROADMAP.md)
 - [Deployment Strategy](docs/DEPLOYMENT.md)
 - [Development Guide](docs/DEVELOPMENT.md)
+- [Design System](docs/DESIGN_SYSTEM.md)
 
 ## Development Workflow
 
