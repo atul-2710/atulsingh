@@ -122,3 +122,40 @@ production launch.
 
 Article authoring and editing through ATUL/OS
 remain planned for v0.3.
+
+## Now Page
+
+The Now page provides a manually curated snapshot
+of current activities, interests and priorities.
+
+Route: /now
+
+Content source:
+
+- src/lib/config/now.ts
+
+Reusable components:
+
+- src/components/now/now-section.tsx
+
+Content includes:
+
+- Current focus
+- Active development projects
+- Learning activities
+- Technical interests
+- Writing activities
+- Upcoming priorities
+- Last-updated date
+
+The Now page is statically generated.
+
+The last-updated date must be changed manually
+when the public content is meaningfully revised.
+
+No private workspace information or connected
+activity is automatically published.
+
+Future releases will introduce owner-authorized
+content editing through ATUL/OS and optional
+connected activity integrations.
