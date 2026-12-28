@@ -72,20 +72,67 @@ Local URL: http://localhost:3001
     npm run build
     npm run test:smoke
 
-## Releases
+## Current Release
 
-- [Changelog](CHANGELOG.md)
-- [Release Readiness](docs/RELEASE_READINESS.md)
+**v0.2.0 — Public Identity**
 
-## Development Status
+The public portfolio is the professional and
+personal presentation layer of the ATUL Ecosystem.
 
-The existing interactive landing page is live.
+Live website: https://atulsingh.xyz
 
-The next-generation portfolio is being developed
-on the develop branch using Next.js and TypeScript.
+The portfolio provides a central location for
+engineering projects, technical writing,
+experiments, personal information and professional
+connections.
 
-The production website will remain unchanged
-until the replacement is ready.
+## Public Modules
+
+| Module | Route |
+| --- | --- |
+| Home | / |
+| About | /about |
+| Work | /work |
+| Insights | /insights |
+| Now | /now |
+| Lab | /lab |
+| Uses | /uses |
+| Contact | /contact |
+
+## Development Commands
+
+| Command | Purpose |
+| --- | --- |
+| npm run dev | Start development server |
+| npm run lint | Run ESLint |
+| npm run typecheck | Validate TypeScript |
+| npm run format | Format source files |
+| npm run check | Run quality checks |
+| npm run test:lab | Run Lab regression tests |
+| npm run build | Create production build |
+| npm run test:smoke | Run HTTP smoke tests |
+| npm run start | Start production server |
+| npm run audit | Run Lighthouse audits |
+
+## Deployment
+
+The public portfolio is deployed through Vercel.
+
+- Production branch: main
+- Integration branch: develop
+- Canonical domain: https://atulsingh.xyz
+- Legacy rollback tag: legacy-landing-v1
+
+The private ATUL/OS application is maintained
+and released independently.
+
+## Next Milestone
+
+v0.3 — Content Integration
+
+The next development phase introduces
+owner-authorized portfolio content management
+through ATUL/OS.
 
 ## Documentation
 

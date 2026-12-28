@@ -161,3 +161,81 @@ must be accounted for before the production merge.
 
 DNS and custom domain changes require explicit
 approval and a documented rollback procedure.
+## v0.2 Production Architecture
+
+### Public Portfolio
+
+- Repository: atul-2710/atulsingh
+- Hosting platform: Vercel
+- Canonical domain: https://atulsingh.xyz
+- Production branch: main
+- Integration branch: develop
+- Runtime: Node.js 24.x
+
+### Domain Configuration
+
+The apex domain serves the production portfolio.
+
+The www hostname permanently redirects to the
+canonical apex domain when configured.
+
+The os subdomain belongs to the independently
+deployed private ATUL/OS application.
+
+### Deployment Protection
+
+The public production domain permits anonymous
+visitor access.
+
+Preview deployments remain protected.
+
+### Environment Configuration
+
+Production:
+
+- SUPABASE_URL
+- SUPABASE_PUBLISHABLE_KEY
+- SITE_INDEXING_ENABLED=true
+
+Preview:
+
+- SUPABASE_URL
+- SUPABASE_PUBLISHABLE_KEY
+- SITE_INDEXING_ENABLED=false
+
+No privileged Supabase credentials are required.
+
+### Production Migration
+
+Production history was reconciled with the
+verified development tree before domain migration.
+
+The original landing page remains preserved
+through the legacy-landing-v1 tag and the
+legacy-production branch.
+
+### Rollback Procedure
+
+For application regressions, restore the
+previous verified production deployment.
+
+For complete migration reversal, restore
+the legacy hosting assignment and relevant
+backed-up DNS website records.
+
+Do not rewrite production Git history.
+
+The private ATUL/OS domain and authentication
+configuration must remain unaffected.
+
+### Release Process
+
+1. Validate the release candidate.
+2. Create a release preparation branch.
+3. Update version and release documentation.
+4. Execute the automated quality checks.
+5. Merge through a reviewed production PR.
+6. Verify the resulting production deployment.
+7. Create an annotated Git tag.
+8. Publish the GitHub Release.
+9. Close the release issue and milestone.

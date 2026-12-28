@@ -16,21 +16,20 @@
 
 ## v0.2 — Public Identity
 
-Planned features:
+Status: Implemented; final release verification pending.
 
-- Complete homepage
-- About page
-- Education and experience
-- Project showcase
-- Project detail pages
-- Insights collection
-- Article detail pages
-- Now page
-- Lab page
-- Uses page
-- Contact information
-- Production-ready responsive design
-- Production domain migration
+- [x] #25 Establish personal identity and About page
+- [x] #26 Build complete public homepage
+- [x] #27 Extend public publication content model
+- [x] #28 Build Work and project case study pages
+- [x] #29 Build Insights and article detail pages
+- [x] #30 Build Now page
+- [x] #31 Build Lab and experiments showcase
+- [x] #32 Build Uses and professional Contact pages
+- [x] #33 Refine visual identity and responsive experience
+- [x] #34 Complete content, SEO, security and quality review
+- [x] #35 Execute safe production domain migration
+- [ ] #36 Publish v0.2.0 Public Identity release
 
 ## v0.3 — Content Integration
 

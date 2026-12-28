@@ -1,4 +1,4 @@
-# v0.2 Public Identity — Release Readiness
+q# v0.2 Public Identity — Release Readiness
 
 ## Release Information
 
@@ -98,3 +98,20 @@ Production migration is handled separately
 in Session 032.
 
 Final release tagging is handled in Session 033.
+## Production Migration Record
+
+- Migration issue: #35
+- Migration date:
+- Approved candidate commit:
+- Production migration commit:
+- Legacy rollback tag: legacy-landing-v1
+- Legacy rollback branch: legacy-production
+- Production deployment URL:
+- Canonical domain: https://atulsingh.xyz
+- HTTPS verification:
+- WWW redirect verification:
+- Production indexing verification:
+- Preview indexing verification:
+- Private application verification:
+- Known limitations:
+- Migration decision:
