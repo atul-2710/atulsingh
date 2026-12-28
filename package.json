@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "audit": "bash scripts/audit.sh",
-    "audit:summary": "node scripts/audit-summary.mjs"
+    "audit:summary": "node scripts/audit-summary.mjs",
+    "test:smoke": "bash scripts/smoke-test.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

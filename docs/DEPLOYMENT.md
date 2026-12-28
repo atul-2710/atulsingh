@@ -91,3 +91,73 @@ Before production cutover, account for the
 reverted merge ancestry and verify that the
 proposed production tree matches the intended
 development release.
+
+## CI/CD and Preview Deployment
+
+### Continuous Integration
+
+Provider: GitHub Actions
+Workflow: .github/workflows/ci.yml
+Runtime: Node.js 24
+Required check: Portfolio quality checks
+
+Validation includes:
+
+- Reproducible dependency installation
+- ESLint
+- TypeScript
+- Prettier
+- Production build
+- HTTP smoke tests
+- Legacy HTML preservation
+- Tracked environment file validation
+
+### Branch Strategy
+
+Feature branches target develop.
+
+Develop is the integration branch.
+
+Main remains the legacy production branch
+until the approved production cutover.
+
+### Vercel Configuration
+
+Project: atulsingh-portfolio
+Framework: Next.js
+Runtime: Node.js 24
+Production branch: main
+
+Non-production branches create previews.
+
+The existing production domain is not attached
+to the new project during foundation development.
+
+### Environment Variables
+
+SUPABASE_URL
+SUPABASE_PUBLISHABLE_KEY
+SITE_INDEXING_ENABLED=false
+
+No privileged database credentials are used.
+
+### Preview Security
+
+Vercel Authentication protects the testing environment.
+
+Search indexing remains disabled.
+
+### Deployment Verification
+
+Record the actual preview deployment URL,
+commit SHA, validation results and known limitations.
+
+### Production Cutover
+
+Deferred until the approved v0.2 launch.
+
+The accidental Issue #4 merge and revert ancestry
+must be accounted for before the production merge.
+
+DNS and custom domain changes require explicit
+approval and a documented rollback procedure.
