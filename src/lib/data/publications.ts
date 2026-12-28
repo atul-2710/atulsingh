@@ -7,6 +7,7 @@ import type {
   PublicationKind,
   PublicationResult,
   PublicationDetailResult,
+  ProjectCardResult,
 } from "@/types/publication";
 
 // Preserve compatibility with existing components.
@@ -16,6 +17,7 @@ export type {
   PublicationResult,
   PublicationDetail,
   PublicationDetailResult,
+  ProjectCardResult,
 } from "@/types/publication";
 
 const SUMMARY_FIELDS = "id, slug, title, summary, published_at";
@@ -166,6 +168,58 @@ export async function getFeaturedProjects(limit = 3): Promise<PublicationResult>
     };
   } catch {
     console.warn("[portfolio] Featured project service unavailable.");
+
+    return {
+      status: "unavailable",
+      items: [],
+    };
+  }
+}
+export async function getProjectCards({
+  featuredOnly = false,
+  limit = 20,
+}: {
+  featuredOnly?: boolean;
+  limit?: number;
+} = {}): Promise<ProjectCardResult> {
+  try {
+    const supabase = createPublicClient();
+
+    const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.min(20, Math.floor(limit))) : 20;
+
+    let query = supabase
+      .from("portfolio_publications")
+      .select("id, slug, title, summary, published_at, tags, tech_stack, is_featured")
+      .eq("kind", "project")
+      .eq("is_published", true)
+      .not("body_markdown", "is", null);
+
+    if (featuredOnly) {
+      query = query.eq("is_featured", true);
+    }
+
+    const { data, error } = await query
+      .order("is_featured", { ascending: false })
+      .order("published_at", { ascending: false })
+      .order("id", { ascending: true })
+      .limit(safeLimit)
+      .abortSignal(AbortSignal.timeout(REQUEST_TIMEOUT));
+
+    if (error) {
+      console.warn("[portfolio] Project retrieval failed.");
+
+      return {
+        status: "unavailable",
+        items: [],
+      };
+    }
+
+    return {
+      status: "success",
+      items: data ?? [],
+    };
+  } catch {
+    console.warn("[portfolio] Project service unavailable.");
 
     return {
       status: "unavailable",

@@ -13,11 +13,11 @@ import {
 } from "lucide-react";
 
 import { PageContainer } from "@/components/shared/page-container";
-import { PublicationList } from "@/components/shared/publication-list";
+import { ProjectGrid } from "@/components/work/project-grid";
+import { getProjectCards } from "@/lib/data/publications";
 
 import { publicProfile } from "@/lib/config/profile";
 import { siteConfig } from "@/lib/config/site";
-import { getPublications } from "@/lib/data/publications";
 
 const exploreLinks = [
   {
@@ -47,24 +47,18 @@ const exploreLinks = [
 ] as const;
 
 async function SelectedWork() {
-  const result = await getPublications("project");
-
-  const preview =
-    result.status === "success"
-      ? {
-          status: "success" as const,
-          items: result.items.slice(0, 3),
-        }
-      : result;
+  const result = await getProjectCards({
+    featuredOnly: true,
+    limit: 3,
+  });
 
   return (
-    <PublicationList
-      result={preview}
-      emptyMessage="Project case studies will appear here as they are published."
+    <ProjectGrid
+      result={result}
+      emptyMessage="Featured project case studies will appear here as they are published."
     />
   );
 }
-
 export function HomeSections() {
   return (
     <PageContainer className="divide-y divide-border">

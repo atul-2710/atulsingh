@@ -53,3 +53,35 @@ Development indexing remains disabled.
 
 The existing production website remains unchanged
 until the approved v0.2 production cutover.
+
+## Project Case Studies
+
+Project listings are available at /work.
+
+Individual projects are rendered through
+/work/[slug].
+
+ProjectCard and ProjectGrid provide reusable
+project presentation components.
+
+Project detail pages retrieve approved Markdown
+content from portfolio_publications.
+
+The Markdown renderer supports headings,
+lists, tables, code blocks and blockquotes.
+
+Raw HTML and remote Markdown images are disabled.
+
+External project URLs require HTTPS.
+
+Featured projects are explicitly selected through
+the is_featured field.
+
+The homepage displays up to three featured
+projects containing case study content.
+
+Publications are manually reviewed and approved
+before their visibility is enabled.
+
+The authenticated publishing studio remains
+planned for v0.3.
