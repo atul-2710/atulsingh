@@ -6,7 +6,7 @@ export function LandingHero() {
   return (
     <LandingAtmosphere>
       <LandingInfo />
-      <main className={styles.content}>
+      <main id="main-content" tabIndex={-1} className={styles.content}>
         <h1 className={styles.heading}>Atul Singh</h1>
         <p className={styles.lede}>Building my corner of the internet.</p>
         <p className={styles.meta}>
