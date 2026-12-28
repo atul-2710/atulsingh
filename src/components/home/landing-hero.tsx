@@ -1,30 +1,37 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
 import { LandingAtmosphere } from "@/components/effects/landing-atmosphere";
 import { LandingInfo } from "@/components/home/landing-info";
+import { publicProfile } from "@/lib/config/profile";
+
 import styles from "./landing.module.css";
 
 export function LandingHero() {
   return (
     <LandingAtmosphere>
       <LandingInfo />
-      <main id="main-content" tabIndex={-1} className={styles.content}>
-        <h1 className={styles.heading}>Atul Singh</h1>
-        <p className={styles.lede}>Building my corner of the internet.</p>
-        <p className={styles.meta}>
-          Portfolio coming soon. Meanwhile, find my code on{" "}
-          <a href="https://github.com/atul-2710" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>{" "}
-          or connect on{" "}
-          <a
-            href="https://www.linkedin.com/in/atul-singh2710"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
-          .
-        </p>
-      </main>
+
+      <section aria-labelledby="hero-heading" className={styles.content}>
+        <h1 id="hero-heading" className={styles.heading}>
+          {publicProfile.name}
+        </h1>
+
+        <p className={styles.lede}>{publicProfile.tagline}</p>
+
+        <p className={styles.meta}>{publicProfile.headline}</p>
+
+        <div className={styles.actions}>
+          <Link href="/work" className={styles.primaryAction}>
+            Explore my work
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+
+          <Link href="/about" className={styles.secondaryAction}>
+            About me
+          </Link>
+        </div>
+      </section>
     </LandingAtmosphere>
   );
 }
