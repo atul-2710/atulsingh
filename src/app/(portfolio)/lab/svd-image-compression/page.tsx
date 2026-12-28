@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -6,46 +5,13 @@ import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { SvdExperiment } from "@/components/lab/svd-experiment";
 
 import { getPageMetadata } from "@/lib/config/seo";
-import { siteConfig } from "@/lib/config/site";
 
 const title = "Image Compression using SVD";
 
 const description =
   "An interactive exploration of singular value decomposition, matrix rank and grayscale image reconstruction.";
 
-const canonical = new URL("/lab/svd-image-compression", siteConfig.url).href;
-
-const baseMetadata = getPageMetadata("/lab");
-
-export const metadata: Metadata = {
-  ...baseMetadata,
-
-  title,
-  description,
-
-  alternates: {
-    canonical,
-  },
-
-  robots: {
-    index: false,
-    follow: false,
-  },
-
-  openGraph: {
-    ...baseMetadata.openGraph,
-    title: `${title} | Atul Singh`,
-    description,
-    url: canonical,
-  },
-
-  twitter: {
-    ...baseMetadata.twitter,
-    title: `${title} | Atul Singh`,
-    description,
-  },
-};
-
+export const metadata = getPageMetadata("/lab/svd-image-compression");
 export default function SvdExperimentPage() {
   return (
     <PortfolioPage title={title} description={description}>

@@ -37,6 +37,11 @@ export const seoPages = {
     title: "Lab",
     description: "Experimental projects, prototypes and creative technical explorations.",
   },
+  "/lab/svd-image-compression": {
+    title: "Image Compression using SVD",
+    description:
+      "An interactive exploration of singular value decomposition, matrix rank and grayscale image reconstruction.",
+  },
   "/uses": {
     title: "Uses",
     description: "The hardware, software and development tools behind my work.",
@@ -50,7 +55,17 @@ export const seoPages = {
 export type PagePath = keyof typeof seoPages;
 
 // Add other routes only after their content is ready.
-export const indexablePaths: readonly PagePath[] = ["/"];
+export const indexablePaths: readonly PagePath[] = [
+  "/",
+  "/about",
+  "/work",
+  "/insights",
+  "/now",
+  "/lab",
+  "/lab/svd-image-compression",
+  "/uses",
+  "/contact",
+];
 
 export function isIndexingEnabled(): boolean {
   return (
@@ -61,12 +76,11 @@ export function isIndexingEnabled(): boolean {
 }
 
 function getSocialImageUrl(): string {
-  const origin =
-    process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+  const origin = isIndexingEnabled()
+    ? siteUrl
+    : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : process.env.VERCEL_ENV === "production"
-        ? siteUrl
-        : "http://localhost:3001";
+      : "http://localhost:3001";
 
   return new URL("/opengraph-image", origin).href;
 }
