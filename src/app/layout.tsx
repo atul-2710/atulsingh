@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Schibsted_Grotesk, Geist_Mono } from "next/font/google";
+import { siteUrl, siteTitle, siteDescription } from "@/lib/config/seo";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
@@ -19,9 +20,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atul Singh | Personal Portfolio",
-  description:
-    "Personal digital space of Atul Singh, exploring engineering, technology and continuous learning.",
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: siteTitle,
+    template: "%s | Atul Singh",
+  },
+
+  description: siteDescription,
+
+  applicationName: "Atul Singh",
+
+  authors: [
+    {
+      name: "Atul Singh",
+      url: siteUrl,
+    },
+  ],
+
+  creator: "Atul Singh",
+  publisher: "Atul Singh",
+
   robots: {
     index: false,
     follow: false,

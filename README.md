@@ -36,6 +36,8 @@ until the replacement is ready.
 - [Development Guide](docs/DEVELOPMENT.md)
 - [Design System](docs/DESIGN_SYSTEM.md)
 - [Data Integration](docs/DATA_INTEGRATION.md)
+- [SEO and Metadata](docs/SEO.md)
+
 ## Development Workflow
 
 All foundation development takes place through
