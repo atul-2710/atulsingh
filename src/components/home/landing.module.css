@@ -176,3 +176,61 @@
     display: none;
   }
 }
+
+.effectsToggle {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  max-width: calc(100% - 2 * var(--pad));
+  margin: 1rem var(--pad) 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(244, 251, 255, 0.65);
+  border-radius: 0.5rem;
+  background: #020b1d;
+  color: #f4fbff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.effectsToggle:hover {
+  background: #0a1c3a;
+  color: #7ff0ff;
+}
+
+.effectsToggle:focus-visible {
+  outline: 2px solid #7ff0ff;
+  outline-offset: 4px;
+}
+
+.scene[data-effects-paused="true"] .canvas,
+.scene[data-effects-paused="true"] .glow,
+.scene[data-effects-paused="true"] .grain {
+  display: none;
+}
+
+.scene[data-effects-paused="true"] .info {
+  visibility: hidden;
+}
+
+.scene[data-effects-paused="true"] .heading {
+  transform: none;
+  background-position: 0 40%;
+}
+
+@media (forced-colors: active) {
+  .effectsToggle {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .effectsToggle:focus-visible {
+    outline-color: Highlight;
+  }
+}
