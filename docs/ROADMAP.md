@@ -2,8 +2,8 @@
 
 ## v0.1 — Foundation
 
-- [x]#1 Define public portfolio architecture and requirements
-- [ ] #2 Preserve existing landing page and initialize Next.js
+- [x] #1 Define public portfolio architecture and requirements
+- [x] #2 Preserve existing landing page and initialize Next.js
 - [ ] #3 Configure development environment and Git workflow
 - [ ] #4 Establish public portfolio design system
 - [ ] #5 Migrate existing interactive landing page to React

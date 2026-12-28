@@ -10,13 +10,10 @@ export default function Home() {
           Atul Singh<span className="text-[#a3cbeb]">.</span>
         </h1>
 
-        <p className="text-xl text-[#a3cbeb] sm:text-2xl">
-          Learning. Building. Becoming.
-        </p>
+        <p className="text-xl text-[#a3cbeb] sm:text-2xl">Learning. Building. Becoming.</p>
 
         <p className="max-w-lg leading-relaxed text-slate-400">
-          A personal digital space for engineering,
-          technology, ideas and continuous learning.
+          A personal digital space for engineering, technology, ideas and continuous learning.
         </p>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2 font-mono text-xs text-slate-300">

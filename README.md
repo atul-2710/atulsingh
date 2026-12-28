@@ -33,6 +33,7 @@ until the replacement is ready.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Deployment Strategy](docs/DEPLOYMENT.md)
+- [Development Guide](docs/DEVELOPMENT.md)
 
 ## Development Workflow
 
