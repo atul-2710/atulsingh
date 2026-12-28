@@ -1,9 +1,12 @@
 import { LandingHero } from "@/components/home/landing-hero";
+import { HomeSections } from "@/components/home/home-sections";
 
 import { siteConfig } from "@/lib/config/site";
 import { getPageMetadata } from "@/lib/config/seo";
 
 export const metadata = getPageMetadata("/");
+
+export const dynamic = "force-dynamic";
 
 const person = {
   "@context": "https://schema.org",
@@ -24,7 +27,10 @@ export default function Home() {
         }}
       />
 
-      <LandingHero />
+      <main id="main-content" tabIndex={-1}>
+        <LandingHero />
+        <HomeSections />
+      </main>
     </>
   );
 }
