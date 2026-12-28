@@ -211,3 +211,58 @@ compressed file sizes.
 
 The Lab is statically generated. Individual
 experiments may contain client-side interactions.
+
+## Uses Page
+
+The Uses page documents the development tools,
+technologies and engineering workflow used
+throughout personal and academic projects.
+
+Route: /uses
+
+Content configuration:
+
+- src/lib/config/uses.ts
+
+Reusable components:
+
+- src/components/uses/tool-section.tsx
+
+The page contains categorized tools, descriptions,
+in-page navigation and a manually maintained
+last-updated date.
+
+Tool descriptions should reflect actual usage
+rather than unsupported claims of expertise.
+
+The page is statically generated.
+
+
+## Contact Page
+
+The Contact page provides direct professional
+communication channels and collaboration interests.
+
+Route: /contact
+
+Content configuration:
+
+- src/lib/config/contact.ts
+
+Reusable components:
+
+- src/components/contact/contact-card.tsx
+
+GitHub and LinkedIn URLs are reused from the
+centralized site configuration.
+
+A professional email address may optionally be
+configured after explicit approval for publication.
+
+The email contact card remains hidden when
+the configured email is null.
+
+No contact form, visitor data collection or
+database writes are introduced.
+
+The page is statically generated.
