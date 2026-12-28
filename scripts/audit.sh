@@ -6,8 +6,11 @@ BASE_URL="http://localhost:3001"
 LABEL="${1:-latest}"
 
 case "$LABEL" in
-  baseline|final|latest) ;;
-  *) echo "Use baseline, final, or latest"; exit 1 ;;
+  baseline|final|latest|v02-before|v02-after) ;;
+  *)
+    echo "Use baseline, final, latest, v02-before or v02-after"
+    exit 1
+    ;;
 esac
 
 REPORT_DIR="reports/lighthouse/$LABEL"
@@ -16,7 +19,7 @@ mkdir -p "$REPORT_DIR"
 
 curl --fail --silent "$BASE_URL" > /dev/null
 
-for route in home about work insights contact; do
+for route in home about work insights now lab uses contact; do
   path="/$route"
 
   if [ "$route" = "home" ]; then

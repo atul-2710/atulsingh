@@ -204,27 +204,88 @@
 
 @layer components {
   .portfolio-container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.5vw, 3rem);
   }
 
   .portfolio-section {
-    @apply py-16 sm:py-24 lg:py-32;
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .portfolio-page {
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .portfolio-page-header {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .portfolio-page-title {
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   .portfolio-label {
-    @apply font-mono text-xs font-medium tracking-widest text-brand uppercase;
+    @apply font-mono text-xs font-medium uppercase text-brand;
+
+    letter-spacing: 0.12em;
+    line-height: 1.6;
   }
 
   .portfolio-heading {
-    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+    font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .portfolio-copy {
-    @apply max-w-prose leading-relaxed text-muted-foreground;
+    max-width: 68ch;
+    color: var(--muted-foreground);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-card {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    color: var(--card-foreground);
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-card-interactive {
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .portfolio-card-interactive:focus-within {
+    border-color: var(--ring);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-card-interactive:hover {
+      border-color: var(--brand);
+    }
   }
 
   .atmospheric-gradient {
     background: radial-gradient(ellipse at 50% 0%, #4b7aab 0%, #0a1c3a 45%, #020b1d 85%);
+
     color: #f4fbff;
   }
 }
@@ -237,5 +298,22 @@
   .portfolio-motion {
     animation: none !important;
     transition: none !important;
+  }
+}
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+main {
+  min-width: 0;
+}
+
+main :where(h1, h2, h3, h4, p, li, dd) {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card-interactive {
+    transition: none;
   }
 }

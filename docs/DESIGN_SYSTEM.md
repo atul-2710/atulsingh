@@ -143,3 +143,70 @@ migrated to React in Issue #5.
 
 Reusable navigation and footer components
 will be implemented in Issue #6.
+## v0.2 Visual Refinement
+
+The public portfolio retains its original
+atmospheric blue identity and dual appearance
+system.
+
+### Layout
+
+- Maximum content container: 1200px
+- Fluid horizontal gutters
+- Fluid page and section spacing
+- Dedicated secondary page layout
+- Consistent page introduction hierarchy
+- Long-form reading width: 72ch
+
+### Reusable Styles
+
+- portfolio-container
+- portfolio-section
+- portfolio-page
+- portfolio-page-header
+- portfolio-page-title
+- portfolio-label
+- portfolio-heading
+- portfolio-copy
+- portfolio-card
+- portfolio-card-interactive
+
+### Navigation
+
+The site header remains visible while scrolling.
+
+Desktop navigation displays the main routes.
+
+Compact layouts use a native disclosure menu
+with Escape-key, outside-pointer, focus-leave
+and route-change dismissal.
+
+Appearance controls retain accessible labels,
+pressed states and hydration-safe behaviour.
+
+### Interaction
+
+Card interactions use subtle border and surface
+transitions.
+
+Decorative motion respects reduced-motion
+preferences.
+
+Interactive controls should preferably have
+44px touch targets.
+
+### Content
+
+Project case studies and articles share a
+consistent Markdown reading experience.
+
+Code blocks and wide tables support independent
+horizontal scrolling and keyboard access.
+
+### Responsive Validation
+
+Test viewport widths from 320px through 1920px,
+including narrow phones, tablets and desktops.
+
+Verify both light and dark appearances and
+browser zoom at 200%.

@@ -1,42 +1,50 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+import { ArrowLeft } from "lucide-react";
+
 import { PageContainer } from "@/components/shared/page-container";
 
-export function PortfolioPage({
-  title,
-  description,
-  children,
-}: {
+type PortfolioPageProps = {
   title: string;
   description: string;
   children?: ReactNode;
-}) {
+};
+
+export function PortfolioPage({ title, description, children }: PortfolioPageProps) {
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageContainer className="portfolio-section space-y-8">
-        <div className="space-y-4">
+      <PageContainer className="portfolio-page">
+        <header className="portfolio-page-header">
           <p className="portfolio-label">Atul Singh / Portfolio</p>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
-          <p className="portfolio-copy text-lg">{description}</p>
+
+          <h1 className="portfolio-page-title">{title}</h1>
+
+          <p className="portfolio-copy text-base sm:text-lg">{description}</p>
+        </header>
+
+        <div className="min-w-0 pt-8 sm:pt-12">
+          {children ?? (
+            <section
+              aria-label="Content availability"
+              className="portfolio-card max-w-prose space-y-3"
+            >
+              <h2 className="text-lg font-semibold">Content coming soon</h2>
+
+              <p className="portfolio-copy text-sm">This section is currently being prepared.</p>
+            </section>
+          )}
         </div>
-        {children ?? (
-          <section
-            aria-label="Development status"
-            className="max-w-prose space-y-3 rounded-xl border bg-card p-6 text-card-foreground"
+
+        <div className="mt-12 border-t pt-6 sm:mt-16">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-brand hover:underline"
           >
-            <h2 className="text-lg font-semibold">Coming in v0.2 — Public Identity</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              This section is under development. Full content will be added in the next release.
-            </p>
-          </section>
-        )}
-        <Link
-          href="/"
-          className="inline-block rounded-sm text-sm font-medium text-brand hover:underline"
-        >
-          Back to home
-        </Link>
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Back to home
+          </Link>
+        </div>
       </PageContainer>
     </main>
   );
