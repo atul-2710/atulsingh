@@ -264,3 +264,46 @@ The Next.js application remains under development.
 
 The existing main branch and production website
 must remain unchanged until the approved cutover.
+
+## Interactive Landing Page Migration
+
+The original static landing page has been migrated
+to React and TypeScript.
+
+### Components
+
+- LandingHero: Server-rendered homepage content.
+- LandingAtmosphere: Client-side visual layers.
+- LandingInfo: Clock and campus weather display.
+
+### Hooks
+
+- useParticleField: Canvas animation, pointer
+  interaction, device orientation and lifecycle
+  management.
+- useCampusWeather: Weather retrieval, refresh,
+  validation and request cancellation.
+
+### Styling
+
+Landing-specific styles are scoped through
+landing.module.css.
+
+Global design system tokens remain independent.
+
+### Resilience
+
+- Reduced-motion support.
+- Animation pausing when the tab is hidden.
+- Device orientation permission handling.
+- Animation and event listener cleanup.
+- Weather failure handling.
+- Hydration-safe clock.
+- Responsive and safe-area-aware layout.
+
+### Legacy Preservation
+
+The original HTML remains at legacy/index.html.
+
+The design system showcase is available at
+/design-system during development.

@@ -72,3 +72,22 @@ Database migrations must be managed separately.
 
 Changes to the public portfolio must not disrupt
 the private workspace or its DNS configuration.
+
+## Production Merge Recovery
+
+During Issue #4, PR #15 was accidentally merged
+into main.
+
+- Accidental merge: 1611947
+- Revert commit: 9c65d75
+- Revert PR: #16
+- Correct development PR: #17
+- Development merge: 0f788bb
+
+The accidental merge was reverted without
+rewriting Git history.
+
+Before production cutover, account for the
+reverted merge ancestry and verify that the
+proposed production tree matches the intended
+development release.
