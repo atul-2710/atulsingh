@@ -227,3 +227,40 @@ The existing implementation consists of
 a static interactive landing page.
 
 Next.js initialization is tracked under Issue #2.
+
+## Next.js Initialization
+
+The public portfolio application is initialized
+using Next.js App Router and TypeScript.
+
+### Configuration
+
+- Tailwind CSS
+- ESLint
+- npm package manager
+- Node.js 24 LTS
+- src directory architecture
+- @/* import alias
+
+### Local Development
+
+Public portfolio: http://localhost:3001
+Private ATUL/OS: http://localhost:3000
+
+### Legacy Landing Page
+
+The original interactive landing page is retained
+at legacy/index.html.
+
+The original production baseline is preserved
+through the legacy-landing-v1 Git tag.
+
+The legacy implementation will serve as the
+reference for the React migration in Issue #5.
+
+### Deployment Status
+
+The Next.js application remains under development.
+
+The existing main branch and production website
+must remain unchanged until the approved cutover.

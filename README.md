@@ -40,3 +40,24 @@ All foundation development takes place through
 feature branches targeting develop.
 
 Production migration requires explicit approval.
+
+## Local Development
+
+Requirements:
+
+- Node.js 24 LTS
+- npm
+- Git
+
+Install dependencies:
+
+    npm ci
+
+Start the development server:
+
+    npm run dev
+
+Open http://localhost:3001.
+
+The original interactive landing page is preserved
+in legacy/index.html on the development branch.
