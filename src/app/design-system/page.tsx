@@ -10,6 +10,17 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Design System",
+  description: "Portfolio development component showcase.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 const colours = [
   { name: "Midnight", hex: "#020b1d", className: "bg-midnight" },
   { name: "Deep Ocean", hex: "#0a1c3a", className: "bg-deep-ocean" },

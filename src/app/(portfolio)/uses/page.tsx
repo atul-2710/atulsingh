@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-
 import { PortfolioPage } from "@/components/shared/portfolio-page";
-
-export const metadata: Metadata = {
-  title: "Uses | Atul Singh",
-  description: "The tools, hardware and software behind my work.",
-};
+import { getPageMetadata } from "@/lib/config/seo";
+export const metadata = getPageMetadata("/uses");
 
 export default function UsesPage() {
   return (

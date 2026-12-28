@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-
+import { getPageMetadata } from "@/lib/config/seo";
 import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { siteConfig } from "@/lib/config/site";
 
-export const metadata: Metadata = {
-  title: "Contact | Atul Singh",
-  description: "Connect with Atul Singh on GitHub and LinkedIn.",
-};
+export const metadata = getPageMetadata("/contact");
 
 export default function ContactPage() {
   return (

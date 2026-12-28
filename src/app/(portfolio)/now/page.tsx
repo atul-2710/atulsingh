@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-
 import { PortfolioPage } from "@/components/shared/portfolio-page";
-
-export const metadata: Metadata = {
-  title: "Now | Atul Singh",
-  description: "What I am learning, building and exploring right now.",
-};
+import { getPageMetadata } from "@/lib/config/seo";
+export const metadata = getPageMetadata("/now");
 
 export default function NowPage() {
   return (
