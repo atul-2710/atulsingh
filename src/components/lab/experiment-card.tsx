@@ -22,7 +22,11 @@ export function ExperimentCard({ experiment }: ExperimentCardProps) {
   const interactive = experiment.status === "interactive" && experiment.href !== null;
 
   return (
-    <article className="flex h-full min-w-0 flex-col gap-5 rounded-xl border bg-card p-6">
+    <article
+      className={`portfolio-card flex h-full flex-col gap-5 ${
+        interactive ? "portfolio-card-interactive" : ""
+      }`}
+    >
       <div className="flex items-center justify-between gap-3">
         <div className="flex size-12 items-center justify-center rounded-lg border bg-muted">
           <Icon className="size-6 text-brand" aria-hidden="true" />

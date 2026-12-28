@@ -7,7 +7,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const technologies = Array.from(new Set(project.tech_stack));
 
   return (
-    <article className="flex h-full min-w-0 flex-col gap-5 rounded-xl border bg-card p-6">
+    <article className="portfolio-card portfolio-card-interactive flex h-full flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex size-12 items-center justify-center rounded-lg border bg-muted">
           <FolderCode className="size-6 text-brand" aria-hidden="true" />

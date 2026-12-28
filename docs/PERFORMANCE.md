@@ -1,55 +1,4 @@
-# Performance
 
-## Targets
-
-- Lighthouse Performance: 90+
-- Lighthouse Accessibility: 100
-- Lighthouse Best Practices: 95+
-- Lighthouse SEO: 95+ after production indexing
-
-Core Web Vitals targets:
-
-- LCP <= 2.5 seconds
-- CLS <= 0.1
-- INP <= 200 milliseconds
-
-## Audit Workflow
-
-1. npm run build
-2. npm run start
-3. npm run audit -- baseline
-4. npm run audit:summary -- baseline
-
-After optimization, repeat using the final label.
-
-## Optimizations
-
-- Production build auditing.
-- Bounded particle density.
-- Canvas resolution limits.
-- Animation lifecycle cleanup.
-- Hidden-tab animation pausing.
-- Reduced-motion handling.
-- Manual atmospheric effects control.
-- Reserved space for asynchronous weather.
-- Server-side public database queries.
-
-## Audit Results
-
-Insert measured baseline and final results.
-
-Record the audit date, browser version,
-Lighthouse version and test environment.
-
-## Limitations
-
-Local laboratory metrics do not represent
-real-user Core Web Vitals.
-
-Production indexing remains disabled
-until explicitly approved.
-
-HTTPS preview audits will follow in Issue #10.
 
 ## Baseline Audit — 28 December 2026
 
@@ -88,3 +37,24 @@ Total audits: 10
 These are local laboratory measurements.
 Automated accessibility scores do not establish
 WCAG 2.2 AA conformance.
+
+## v0.2 Visual Refinement Audit
+
+Session 030 extends Lighthouse coverage to
+all eight primary portfolio routes.
+
+Report directories:
+
+- reports/lighthouse/v02-before
+- reports/lighthouse/v02-after
+
+Each audit includes mobile and desktop reports.
+
+Performance results must be reviewed before
+merging visual refinement changes.
+
+Search indexing remains disabled during
+preview development.
+
+Raw Lighthouse reports remain excluded
+from version control.

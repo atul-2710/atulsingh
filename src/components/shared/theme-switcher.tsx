@@ -43,6 +43,7 @@ export function ThemeSwitcher() {
     >
       {themes.map(({ value, label, icon: Icon }) => (
         <Button
+          className="size-11 shrink-0"
           key={value}
           type="button"
           size="icon"
