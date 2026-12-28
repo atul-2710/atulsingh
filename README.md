@@ -17,6 +17,66 @@ personal portfolio of Atul Singh.
 | Public Portfolio | https://atulsingh.xyz |
 | Private Workspace | https://os.atulsingh.xyz |
 
+## Project Status
+
+Current milestone: v0.1.0 - Foundation
+
+The public portfolio is part of the ATUL Ecosystem,
+alongside the private ATUL/OS workspace.
+
+The foundation establishes a scalable architecture,
+interactive user interface, secure publication data
+integration and automated deployment workflow.
+
+The new portfolio is currently in preview development.
+
+The existing production website remains unchanged
+until the approved public identity launch.
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Motion
+- Supabase
+- GitHub Actions
+- Vercel
+
+## Local Development
+
+Prerequisites:
+
+- Node.js 24
+- npm
+
+Installation:
+
+    nvm use
+    npm ci
+
+Copy .env.example to .env.local and configure
+the public-safe Supabase credentials.
+
+Run locally:
+
+    npm run dev
+
+Local URL: http://localhost:3001
+
+## Quality Checks
+
+    npm run check
+    npm run build
+    npm run test:smoke
+
+## Releases
+
+- [Changelog](CHANGELOG.md)
+- [Release Readiness](docs/RELEASE_READINESS.md)
+
 ## Development Status
 
 The existing interactive landing page is live.

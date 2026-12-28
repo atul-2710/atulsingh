@@ -11,8 +11,8 @@
 - [x] #7 Define secure public data integration with ATUL/OS
 - [x] #8 Configure foundational SEO and metadata
 - [x] #9 Establish accessibility and performance baseline
-- [ ] #10 Configure continuous integration and preview deployment
-- [ ] #11 Validate and document portfolio foundation release
+- [x] #10 Configure continuous integration and preview deployment
+- [x] #11 Validate and document portfolio foundation release
 
 ## v0.2 — Public Identity
 
