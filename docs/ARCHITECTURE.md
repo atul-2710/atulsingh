@@ -307,3 +307,44 @@ The original HTML remains at legacy/index.html.
 
 The design system showcase is available at
 /design-system during development.
+
+## Shared Portfolio Layout
+
+Public portfolio routes are organized under
+src/app/(portfolio).
+
+The route group does not affect public URLs.
+
+### Shared Components
+
+- SiteHeader: Responsive navigation and appearance.
+- SiteFooter: Social links and portfolio attribution.
+- PortfolioPage: Reusable secondary page structure.
+- PageContainer: Consistent content widths and spacing.
+
+### Site Configuration
+
+Navigation and social links are centralized in
+src/lib/config/site.ts.
+
+### Accessibility
+
+- Skip-to-content link.
+- Semantic header, main, navigation and footer.
+- Active navigation indicators.
+- Keyboard-operable mobile disclosure menu.
+- Visible focus indicators.
+
+### Route Status
+
+The interactive homepage is implemented.
+
+About, Work, Insights, Now, Lab and Uses are
+foundation placeholders.
+
+Contact includes functional professional links.
+
+Full secondary page content is planned for v0.2.
+
+The design-system showcase remains outside the
+portfolio route group.
