@@ -2,25 +2,30 @@ import "server-only";
 
 import { createPublicClient } from "@/lib/supabase/public-client";
 
-export type PublicationKind = "project" | "article";
+import type {
+  Publication,
+  PublicationKind,
+  PublicationResult,
+  PublicationDetailResult,
+} from "@/types/publication";
 
-export type Publication = {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  published_at: string;
-};
+// Preserve compatibility with existing components.
+export type {
+  Publication,
+  PublicationKind,
+  PublicationResult,
+  PublicationDetail,
+  PublicationDetailResult,
+} from "@/types/publication";
 
-export type PublicationResult =
-  | {
-      status: "success";
-      items: Publication[];
-    }
-  | {
-      status: "unavailable";
-      items: [];
-    };
+const SUMMARY_FIELDS = "id, slug, title, summary, published_at";
+
+const DETAIL_FIELDS =
+  "id, kind, slug, title, summary, published_at, body_markdown, tags, tech_stack, repository_url, demo_url, is_featured";
+
+const REQUEST_TIMEOUT = 5000;
+
+// Retrieve lightweight publication summaries.
 
 export async function getPublications(kind: PublicationKind): Promise<PublicationResult> {
   try {
@@ -28,17 +33,126 @@ export async function getPublications(kind: PublicationKind): Promise<Publicatio
 
     const { data, error } = await supabase
       .from("portfolio_publications")
-      .select("id, slug, title, summary, published_at")
+      .select(SUMMARY_FIELDS)
       .eq("kind", kind)
       .eq("is_published", true)
       .order("published_at", {
         ascending: false,
       })
       .limit(20)
-      .abortSignal(AbortSignal.timeout(5000));
+      .abortSignal(AbortSignal.timeout(REQUEST_TIMEOUT));
 
     if (error) {
       console.warn("[portfolio] Publication retrieval failed.");
+
+      return {
+        status: "unavailable",
+        items: [],
+      };
+    }
+
+    const items: Publication[] = data ?? [];
+
+    return {
+      status: "success",
+      items,
+    };
+  } catch {
+    console.warn("[portfolio] Public data service unavailable.");
+
+    return {
+      status: "unavailable",
+      items: [],
+    };
+  }
+}
+
+// Retrieve one complete publication.
+
+export async function getPublicationBySlug(
+  kind: PublicationKind,
+  slug: string,
+): Promise<PublicationDetailResult> {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    return {
+      status: "not-found",
+    };
+  }
+
+  try {
+    const supabase = createPublicClient();
+
+    const { data, error } = await supabase
+      .from("portfolio_publications")
+      .select(DETAIL_FIELDS)
+      .eq("kind", kind)
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .abortSignal(AbortSignal.timeout(REQUEST_TIMEOUT))
+      .maybeSingle();
+
+    if (error) {
+      console.warn("[portfolio] Publication detail retrieval failed.");
+
+      return {
+        status: "unavailable",
+      };
+    }
+
+    if (!data || typeof data.body_markdown !== "string" || !data.body_markdown.trim()) {
+      return {
+        status: "not-found",
+      };
+    }
+
+    return {
+      status: "success",
+      item: {
+        id: data.id,
+        kind,
+        slug: data.slug,
+        title: data.title,
+        summary: data.summary,
+        published_at: data.published_at,
+        body_markdown: data.body_markdown,
+        tags: data.tags,
+        tech_stack: data.tech_stack,
+        repository_url: data.repository_url,
+        demo_url: data.demo_url,
+        is_featured: data.is_featured,
+      },
+    };
+  } catch {
+    console.warn("[portfolio] Publication detail service unavailable.");
+
+    return {
+      status: "unavailable",
+    };
+  }
+}
+
+// Retrieve explicitly featured project summaries.
+
+export async function getFeaturedProjects(limit = 3): Promise<PublicationResult> {
+  try {
+    const supabase = createPublicClient();
+
+    const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.min(6, Math.floor(limit))) : 3;
+
+    const { data, error } = await supabase
+      .from("portfolio_publications")
+      .select(SUMMARY_FIELDS)
+      .eq("kind", "project")
+      .eq("is_published", true)
+      .eq("is_featured", true)
+      .order("published_at", {
+        ascending: false,
+      })
+      .limit(safeLimit)
+      .abortSignal(AbortSignal.timeout(REQUEST_TIMEOUT));
+
+    if (error) {
+      console.warn("[portfolio] Featured project retrieval failed.");
 
       return {
         status: "unavailable",
@@ -51,7 +165,7 @@ export async function getPublications(kind: PublicationKind): Promise<Publicatio
       items: data ?? [],
     };
   } catch {
-    console.warn("[portfolio] Public data service unavailable.");
+    console.warn("[portfolio] Featured project service unavailable.");
 
     return {
       status: "unavailable",
