@@ -99,6 +99,7 @@ until the replacement is ready.
 - [SEO and Metadata](docs/SEO.md)
 - [Accessibility](docs/ACCESSIBILITY.md)
 - [Performance](docs/PERFORMANCE.md)
+- [Public Content Strategy](docs/PUBLIC_CONTENT.md)
 
 ## Development Workflow
 
