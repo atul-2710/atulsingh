@@ -39,3 +39,18 @@ export type PublicationDetailResult =
   | {
       status: "unavailable";
     };
+export type ProjectCard = Publication & {
+  tags: string[];
+  tech_stack: string[];
+  is_featured: boolean;
+};
+
+export type ProjectCardResult =
+  | {
+      status: "success";
+      items: ProjectCard[];
+    }
+  | {
+      status: "unavailable";
+      items: [];
+    };

@@ -1,22 +1,30 @@
 import { PortfolioPage } from "@/components/shared/portfolio-page";
-import { PublicationList } from "@/components/shared/publication-list";
+import { ProjectGrid } from "@/components/work/project-grid";
 
-import { getPublications } from "@/lib/data/publications";
+import { getProjectCards } from "@/lib/data/publications";
 import { getPageMetadata } from "@/lib/config/seo";
-export const dynamic = "force-dynamic";
+
 export const metadata = getPageMetadata("/work");
+
+export const dynamic = "force-dynamic";
+
 export default async function WorkPage() {
-  const result = await getPublications("project");
+  const result = await getProjectCards();
 
   return (
     <PortfolioPage
       title="Work"
-      description="Selected engineering projects and their technical stories."
+      description="A collection of things I have built, problems I have explored and lessons I have learned along the way."
     >
-      <PublicationList
-        result={result}
-        emptyMessage="Published projects will appear here as the portfolio grows."
-      />
+      <section aria-labelledby="projects-heading" className="space-y-6">
+        <p className="portfolio-label">Selected engineering projects</p>
+
+        <h2 id="projects-heading" className="portfolio-heading">
+          Ideas made real.
+        </h2>
+
+        <ProjectGrid result={result} />
+      </section>
     </PortfolioPage>
   );
 }
