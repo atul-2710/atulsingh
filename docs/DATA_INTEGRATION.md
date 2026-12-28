@@ -79,3 +79,35 @@ displayed to visitors.
 - Content caching and revalidation.
 
 These capabilities are outside the foundation scope.
+
+## Extended Publication Model — v0.2
+
+Publication summaries remain lightweight.
+
+Full publication content includes Markdown,
+tags, project technologies and optional
+public repository and demonstration URLs.
+
+The data access layer exposes:
+
+- getPublications(kind)
+- getPublicationBySlug(kind, slug)
+- getFeaturedProjects(limit)
+
+Summary and detail types are defined in
+src/types/publication.ts.
+
+A missing or incomplete publication detail
+returns not-found.
+
+Database failures return unavailable.
+
+Featured status does not override RLS.
+
+All shared schema migrations are maintained
+in the atul-os repository.
+
+Markdown rendering will be introduced in
+the Work and Insights implementation issues.
+
+Raw HTML will not be enabled.
