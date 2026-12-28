@@ -88,3 +88,40 @@ and verified social profile links.
 - Dynamic content sitemap
 - Article-specific social images
 - Search performance monitoring
+## v0.2 Production Indexing Readiness
+
+The public portfolio uses an explicit
+environment-based indexing gate.
+
+SITE_INDEXING_ENABLED must remain false
+throughout preview development.
+
+After approved production migration, the gate
+may be enabled for production deployments.
+
+Approved primary routes and the SVD experiment
+are eligible for production indexing.
+
+Published project and article details inherit
+the indexing policy of their respective modules.
+
+Missing or unavailable publication details
+remain non-indexable.
+
+The dynamic sitemap includes approved fixed
+routes and published content.
+
+Initial sitemap limits:
+
+- 20 project case studies
+- 50 technical articles
+
+Publication pagination remains a future
+improvement for larger archives.
+
+Preview deployments return an empty sitemap.
+
+The design system route remains non-indexable.
+
+Production indexing is activated separately
+during the production migration session.

@@ -66,10 +66,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       canonical,
     },
 
-    robots: {
-      index: false,
-      follow: false,
-    },
+    robots: base.robots,
 
     openGraph: {
       ...base.openGraph,

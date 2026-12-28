@@ -84,8 +84,46 @@ fi
 
 echo "PASS — Unknown route returns 404"
 
-HTML=$(curl --fail --silent \
-  -A Googlebot "$BASE_URL/")
+INDEXING_CHECK_ROUTES=(
+  "/"
+  "/about"
+  "/work"
+  "/insights"
+  "/now"
+  "/lab"
+  "/lab/svd-image-compression"
+  "/uses"
+  "/contact"
+  "/design-system"
+)
+
+for route in "${INDEXING_CHECK_ROUTES[@]}"; do
+  HTML=$(curl --fail --silent --show-error \
+    --max-time 15 \
+    -A Googlebot "$BASE_URL$route")
+
+  if ! printf '%s' "$HTML" \
+    | grep -Eio '<meta[^>]*name="robots"[^>]*>' \
+    | grep -Ei 'noindex' > /dev/null; then
+
+    echo "FAIL: Expected noindex on $route"
+    exit 1
+  fi
+
+  echo "PASS: Noindex metadata on $route"
+done
+
+SITEMAP=$(curl --fail --silent --show-error \
+  --max-time 15 "$BASE_URL/sitemap.xml")
+
+if printf '%s' "$SITEMAP" | grep -q '<loc>'; then
+  echo "FAIL: Preview sitemap contains indexable URLs."
+  exit 1
+fi
+
+echo "PASS: Preview sitemap is empty"
+
+echo "All smoke tests passed."
 
 if ! printf '%s' "$HTML" | grep -q 'noindex'; then
   echo "FAIL: Expected noindex metadata."
