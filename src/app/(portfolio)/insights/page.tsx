@@ -1,17 +1,22 @@
-import type { Metadata } from "next";
-
 import { PortfolioPage } from "@/components/shared/portfolio-page";
+import { PublicationList } from "@/components/shared/publication-list";
 
-export const metadata: Metadata = {
-  title: "Insights | Atul Singh",
-  description: "Technical articles, ideas and reflections on what I learn.",
-};
+import { getPublications } from "@/lib/data/publications";
 
-export default function InsightsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function InsightsPage() {
+  const result = await getPublications("article");
+
   return (
     <PortfolioPage
       title="Insights"
-      description="Technical articles, ideas and reflections on what I learn."
-    />
+      description="Technical articles, ideas, reflections and lessons from my engineering journey."
+    >
+      <PublicationList
+        result={result}
+        emptyMessage="Published articles and technical insights will appear here."
+      />
+    </PortfolioPage>
   );
 }

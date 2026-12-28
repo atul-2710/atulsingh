@@ -35,7 +35,7 @@ until the replacement is ready.
 - [Deployment Strategy](docs/DEPLOYMENT.md)
 - [Development Guide](docs/DEVELOPMENT.md)
 - [Design System](docs/DESIGN_SYSTEM.md)
-
+- [Data Integration](docs/DATA_INTEGRATION.md)
 ## Development Workflow
 
 All foundation development takes place through
