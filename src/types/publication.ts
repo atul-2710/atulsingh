@@ -54,3 +54,16 @@ export type ProjectCardResult =
       status: "unavailable";
       items: [];
     };
+export type ArticleCard = Publication & {
+  tags: string[];
+};
+
+export type ArticleCardResult =
+  | {
+      status: "success";
+      items: ArticleCard[];
+    }
+  | {
+      status: "unavailable";
+      items: [];
+    };

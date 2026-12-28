@@ -7,6 +7,7 @@ import type {
   PublicationKind,
   PublicationResult,
   PublicationDetailResult,
+  ArticleCardResult,
   ProjectCardResult,
 } from "@/types/publication";
 
@@ -220,6 +221,45 @@ export async function getProjectCards({
     };
   } catch {
     console.warn("[portfolio] Project service unavailable.");
+
+    return {
+      status: "unavailable",
+      items: [],
+    };
+  }
+}
+export async function getArticleCards(limit = 20): Promise<ArticleCardResult> {
+  try {
+    const supabase = createPublicClient();
+
+    const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.min(50, Math.floor(limit))) : 20;
+
+    const { data, error } = await supabase
+      .from("portfolio_publications")
+      .select("id, slug, title, summary, published_at, tags")
+      .eq("kind", "article")
+      .eq("is_published", true)
+      .not("body_markdown", "is", null)
+      .order("published_at", { ascending: false })
+      .order("id", { ascending: true })
+      .limit(safeLimit)
+      .abortSignal(AbortSignal.timeout(REQUEST_TIMEOUT));
+
+    if (error) {
+      console.warn("[portfolio] Article retrieval failed.");
+
+      return {
+        status: "unavailable",
+        items: [],
+      };
+    }
+
+    return {
+      status: "success",
+      items: data ?? [],
+    };
+  } catch {
+    console.warn("[portfolio] Article service unavailable.");
 
     return {
       status: "unavailable",
