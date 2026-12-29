@@ -5,13 +5,16 @@ import { ArrowUpRight, CalendarDays, Target, Telescope } from "lucide-react";
 import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { NowSection } from "@/components/now/now-section";
 
-import { nowContent } from "@/lib/config/now";
+import { getNowContent } from "@/lib/data/now";
 import { getPageMetadata } from "@/lib/config/seo";
 import { formatPublicationDate } from "@/lib/content/reading";
 
 export const metadata = getPageMetadata("/now");
+export const dynamic = "force-dynamic";
 
-export default function NowPage() {
+export default async function NowPage() {
+  const nowContent = await getNowContent();
+
   return (
     <PortfolioPage
       title="Now"
