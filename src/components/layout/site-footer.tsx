@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowUpRight } from "lucide-react";
 
+import { FooterActivity } from "@/components/layout/footer-activity";
 import { PageContainer } from "@/components/shared/page-container";
 import { siteConfig } from "@/lib/config/site";
 
@@ -53,6 +55,10 @@ export function SiteFooter() {
             </Link>
           </nav>
         </div>
+
+        <Suspense fallback={null}>
+          <FooterActivity />
+        </Suspense>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
           <p className="text-xs text-muted-foreground">Designed and built by {siteConfig.name}.</p>
