@@ -1,4 +1,6 @@
 import { Intro } from "@/components/effects/intro";
+import { PageContainer } from "@/components/shared/page-container";
+import { Spotlight } from "@/components/spotlight/spotlight";
 import { LandingHero } from "@/components/home/landing-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
@@ -31,6 +33,9 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <Intro />
         <LandingHero />
+        <PageContainer className="pt-8 sm:pt-12">
+          <Spotlight page="Home" />
+        </PageContainer>
         <HomeSections />
       </main>
     </>

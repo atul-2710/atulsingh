@@ -11,9 +11,9 @@ export type Experiment = {
 export const experiments: readonly Experiment[] = [
   {
     id: "particle-field",
-    title: "Atmospheric Particle Field",
+    title: "Drifting Light Motes",
     description:
-      "An interactive canvas-based particle simulation featuring dynamic connections, pointer interaction, parallax and device orientation.",
+      "A canvas animation of glowing motes that drift upwards and move away from your pointer.",
     category: "Creative Coding",
     technologies: ["Canvas API", "React", "TypeScript"],
     status: "interactive",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ArrowUpRight, CalendarDays, Laptop } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { ToolSection } from "@/components/uses/tool-section";
@@ -8,7 +8,6 @@ import { ToolSection } from "@/components/uses/tool-section";
 import { toolCategories, usesContent } from "@/lib/config/uses";
 
 import { getPageMetadata } from "@/lib/config/seo";
-import { formatPublicationDate } from "@/lib/content/reading";
 
 export const metadata = getPageMetadata("/uses");
 
@@ -19,30 +18,6 @@ export default function UsesPage() {
       description="The tools, technologies and development environment behind the things I build."
     >
       <div className="space-y-12">
-        <section aria-labelledby="uses-introduction" className="max-w-3xl space-y-5">
-          <div className="flex items-center gap-3">
-            <Laptop className="size-5 text-brand" aria-hidden="true" />
-
-            <p className="portfolio-label">Behind the build</p>
-          </div>
-
-          <h2 id="uses-introduction" className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            Tools of the trade.
-          </h2>
-
-          <p className="portfolio-copy text-lg">{usesContent.introduction}</p>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <CalendarDays className="size-4" aria-hidden="true" />
-
-            <span>Last updated</span>
-
-            <time dateTime={usesContent.updatedAt} className="font-medium text-foreground">
-              {formatPublicationDate(usesContent.updatedAt)}
-            </time>
-          </div>
-        </section>
-
         <nav aria-label="Tool categories" className="flex flex-wrap gap-2">
           {toolCategories.map((category) => (
             <a

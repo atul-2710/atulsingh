@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Heatmap } from "@/components/achievements/heatmap";
 import { CountUp, Lift, Rise } from "@/components/achievements/motion";
 import { PageContainer } from "@/components/shared/page-container";
+import { Spotlight } from "@/components/spotlight/spotlight";
 import { getBadges, getGitHubDays, getLeetCode, streaks } from "@/lib/data/achievements";
 
 import styles from "@/components/achievements/achievements.module.css";
@@ -13,9 +14,6 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = 3600;
-
-const SNAKE =
-  "https://raw.githubusercontent.com/atul-2710/atul-2710/output/github-contribution-grid-snake-dark.svg";
 
 function Stat({ label, value }: { label: string; value: number | null }) {
   return (
@@ -59,16 +57,7 @@ export default async function AchievementsPage() {
   return (
     <main id="main-content" tabIndex={-1}>
       <PageContainer className="space-y-8 py-8 sm:py-12">
-        <header className={`${styles.panel} ${styles.hero}`}>
-          <p className="font-mono text-xs uppercase tracking-widest opacity-80">Live record</p>
-          <h1 className={styles.title}>Achievements</h1>
-          <div className="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
-            <Stat label="GitHub contributions this year" value={contributions} />
-            <Stat label="Day GitHub streak" value={code?.current ?? null} />
-            <Stat label="LeetCode problems solved" value={leetcode?.total ?? null} />
-            <Stat label="HackerRank stars" value={stars} />
-          </div>
-        </header>
+        <Spotlight page="Achievements" />
 
         <Rise className={`${styles.panel} ${styles.github}`}>
           <h2 className={styles.heading}>GitHub</h2>
@@ -93,12 +82,6 @@ export default async function AchievementsPage() {
           ) : (
             <p>The contribution calendar is unavailable right now.</p>
           )}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={SNAKE}
-            alt="Snake animation over the contribution grid"
-            className="mt-6 w-full"
-          />
         </Rise>
 
         <Rise className={`${styles.panel} ${styles.leetcode}`}>

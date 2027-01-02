@@ -1,5 +1,5 @@
 .scene {
-  --delay: 1.6s;
+  --delay: 3.3s;
   --pad: clamp(1.25rem, 5vw, 4rem);
   position: relative;
   isolation: isolate;

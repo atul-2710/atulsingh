@@ -46,6 +46,7 @@ ROUTES=(
   "/now"
   "/lab"
   "/uses"
+  "/achievements"
   "/contact"
   "/design-system"
   "/icon.svg"
