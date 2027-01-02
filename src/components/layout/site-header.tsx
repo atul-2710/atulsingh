@@ -133,13 +133,13 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background text-foreground">
+    <header className="sticky top-0 z-30 border-b border-border/60 bg-background/60 text-foreground backdrop-blur-xl">
       <PageContainer className="flex min-h-16 items-center justify-between gap-3">
         <Link
           href="/"
           aria-label={`${siteConfig.name} — Home`}
           aria-current={pathname === "/" ? "page" : undefined}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-md text-xl font-bold tracking-tight"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-md font-brush text-2xl"
         >
           AS<span className="text-brand">.</span>
         </Link>

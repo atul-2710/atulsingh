@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ArrowUpRight, MessagesSquare } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { ContactCard } from "@/components/contact/contact-card";
@@ -34,23 +34,6 @@ export default function ContactPage() {
       description="Connect with me to discuss technology, engineering, learning and collaborative opportunities."
     >
       <div className="space-y-12">
-        <section aria-labelledby="contact-introduction" className="max-w-3xl space-y-5">
-          <div className="flex items-center gap-3">
-            <MessagesSquare className="size-5 text-brand" aria-hidden="true" />
-
-            <p className="portfolio-label">Start a conversation</p>
-          </div>
-
-          <h2
-            id="contact-introduction"
-            className="text-3xl font-semibold tracking-tight sm:text-5xl"
-          >
-            Let&apos;s build something great.
-          </h2>
-
-          <p className="portfolio-copy text-lg">{contactContent.introduction}</p>
-        </section>
-
         <section aria-labelledby="contact-channels" className="space-y-6 border-t pt-10">
           <h2 id="contact-channels" className="portfolio-heading">
             Find me online.

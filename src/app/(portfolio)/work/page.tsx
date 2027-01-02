@@ -16,13 +16,7 @@ export default async function WorkPage() {
       title="Work"
       description="A collection of things I have built, problems I have explored and lessons I have learned along the way."
     >
-      <section aria-labelledby="projects-heading" className="space-y-6">
-        <p className="portfolio-label">Selected engineering projects</p>
-
-        <h2 id="projects-heading" className="portfolio-heading">
-          Ideas made real.
-        </h2>
-
+      <section aria-label="Projects" className="space-y-6">
         <ProjectGrid result={result} />
       </section>
     </PortfolioPage>

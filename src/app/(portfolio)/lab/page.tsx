@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FlaskConical } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { ExperimentCard } from "@/components/lab/experiment-card";
@@ -22,28 +22,6 @@ export default function LabPage() {
       description="Experiments, prototypes, mathematical explorations and unconventional ideas."
     >
       <div className="space-y-12">
-        <section aria-labelledby="lab-introduction" className="max-w-3xl space-y-5">
-          <div className="flex items-center gap-3">
-            <FlaskConical className="size-5 text-brand" aria-hidden="true" />
-
-            <p className="portfolio-label">The experimental space</p>
-          </div>
-
-          <h2 id="lab-introduction" className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            Curiosity has no limits.
-          </h2>
-
-          <p className="portfolio-copy text-lg">
-            A space for testing ideas, exploring concepts and building things simply to understand
-            how they work.
-          </p>
-
-          <p className="portfolio-copy">
-            Unlike my larger engineering projects, these experiments focus on exploration, learning
-            and creative problem-solving.
-          </p>
-        </section>
-
         <section aria-labelledby="interactive-experiments" className="space-y-6 border-t pt-10">
           <h2 id="interactive-experiments" className="portfolio-heading">
             Interactive experiments

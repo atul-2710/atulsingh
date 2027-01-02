@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { ArrowLeft } from "lucide-react";
 
+import { hasSpotlight, Spotlight } from "@/components/spotlight/spotlight";
+
 import { PageContainer } from "@/components/shared/page-container";
 
 type PortfolioPageProps = {
@@ -15,13 +17,17 @@ export function PortfolioPage({ title, description, children }: PortfolioPagePro
   return (
     <main id="main-content" tabIndex={-1}>
       <PageContainer className="portfolio-page">
-        <header className="portfolio-page-header">
-          <p className="portfolio-label">Atul Singh / Portfolio</p>
+        {hasSpotlight(title) ? (
+          <Spotlight page={title} description={description} />
+        ) : (
+          <header className="portfolio-page-header">
+            <p className="portfolio-label">Atul Singh / Portfolio</p>
 
-          <h1 className="portfolio-page-title">{title}</h1>
+            <h1 className="portfolio-page-title">{title}</h1>
 
-          <p className="portfolio-copy text-base sm:text-lg">{description}</p>
-        </header>
+            <p className="portfolio-copy text-base sm:text-lg">{description}</p>
+          </header>
+        )}
 
         <div className="min-w-0 pt-8 sm:pt-12">
           {children ?? (

@@ -1,13 +1,12 @@
 import Link from "next/link";
 
-import { ArrowUpRight, CalendarDays, Target, Telescope } from "lucide-react";
+import { ArrowUpRight, Target, Telescope } from "lucide-react";
 
 import { PortfolioPage } from "@/components/shared/portfolio-page";
 import { NowSection } from "@/components/now/now-section";
 
 import { getNowContent } from "@/lib/data/now";
 import { getPageMetadata } from "@/lib/config/seo";
-import { formatPublicationDate } from "@/lib/content/reading";
 
 export const metadata = getPageMetadata("/now");
 export const dynamic = "force-dynamic";
@@ -21,28 +20,6 @@ export default async function NowPage() {
       description="A snapshot of my current pursuits, interests and priorities."
     >
       <div className="space-y-12">
-        {/* Introduction */}
-
-        <section aria-labelledby="now-introduction" className="max-w-3xl space-y-5">
-          <p className="portfolio-label">A snapshot of my life</p>
-
-          <h2 id="now-introduction" className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            What I&apos;m up to now.
-          </h2>
-
-          <p className="portfolio-copy text-lg">{nowContent.introduction}</p>
-
-          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <CalendarDays className="size-4" aria-hidden="true" />
-
-            <span>Last updated</span>
-
-            <time dateTime={nowContent.updatedAt} className="font-medium text-foreground">
-              {formatPublicationDate(nowContent.updatedAt)}
-            </time>
-          </div>
-        </section>
-
         {/* Current focus */}
 
         <section

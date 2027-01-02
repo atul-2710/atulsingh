@@ -1,0 +1,177 @@
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card {
+  --a: #d6f5e4;
+  --b: #5fd7a0;
+  --c: #c9f2ff;
+  overflow: hidden;
+  border-radius: 2.5rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  color: #08090a;
+  background: conic-gradient(
+    from var(--angle) at 55% 55%,
+    var(--a),
+    var(--b),
+    var(--c),
+    #fff,
+    var(--a),
+    var(--b),
+    var(--a)
+  );
+  animation: turn 24s linear infinite;
+}
+
+.loading {
+  min-height: 24rem;
+}
+
+.mint {
+  --a: #d6f5e4;
+  --b: #5fd7a0;
+  --c: #c9f2ff;
+}
+
+.violet {
+  --a: #e6e0ff;
+  --b: #a58bfa;
+  --c: #bfe0ff;
+}
+
+.peach {
+  --a: #fbe3dc;
+  --b: #f19a8a;
+  --c: #fbe29a;
+}
+
+.lilac {
+  --a: #f3e0ff;
+  --b: #c98cf0;
+  --c: #ffd3ea;
+}
+
+.sun {
+  --a: #fff4cc;
+  --b: #f7c948;
+  --c: #ffd2a8;
+}
+
+.rose {
+  --a: #ffe1ec;
+  --b: #f58ab0;
+  --c: #ffd8c2;
+}
+
+.aqua {
+  --a: #dcf7f7;
+  --b: #5cc9d6;
+  --c: #d4e6ff;
+}
+
+.top {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-bottom: 2.5rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: rgb(255 255 255 / 0.65);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.title {
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.text {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  margin-top: 1.5rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 2rem;
+  background: #08090a;
+  color: #fff;
+  font-weight: 700;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.button:hover {
+  transform: scale(1.06);
+}
+
+.button:focus-visible {
+  outline: 3px solid #08090a;
+  outline-offset: 4px;
+}
+
+.columns {
+  display: grid;
+  border-top: 1px solid rgb(8 9 10 / 0.2);
+}
+
+.columns > div {
+  padding-top: 1.5rem;
+}
+
+.columns dt {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.columns dd {
+  margin-top: 0.5rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .top {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .columns > div {
+    padding-inline: 1.5rem;
+  }
+
+  .columns > div + div {
+    border-left: 1px solid rgb(8 9 10 / 0.2);
+  }
+
+  .columns > div:first-child {
+    padding-left: 0;
+  }
+}
+
+@keyframes turn {
+  to {
+    --angle: 360deg;
+  }
+}
