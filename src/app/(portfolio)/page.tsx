@@ -1,3 +1,4 @@
+import { Intro } from "@/components/effects/intro";
 import { LandingHero } from "@/components/home/landing-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
@@ -28,6 +29,7 @@ export default function Home() {
       />
 
       <main id="main-content" tabIndex={-1}>
+        <Intro />
         <LandingHero />
         <HomeSections />
       </main>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Space_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Cinzel, Yuji_Boku, JetBrains_Mono } from "next/font/google";
 import { siteUrl, siteTitle, siteDescription } from "@/lib/config/seo";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -16,11 +16,16 @@ const body = Space_Grotesk({
   display: "swap",
 });
 
-const serif = Instrument_Serif({
+const serif = Cinzel({
   variable: "--font-serif",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const ink = Yuji_Boku({
+  variable: "--font-ink",
+  subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -63,7 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${body.variable} ${serif.variable} ${mono.variable}`}
+      className={`${body.variable} ${serif.variable} ${ink.variable} ${mono.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
         <ThemeProvider
