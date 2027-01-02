@@ -13,6 +13,7 @@ export const portfolioNavigation = [
   { label: "Work", href: "/work" },
   { label: "Insights", href: "/insights" },
   { label: "Now", href: "/now" },
+  { label: "Achievements", href: "/achievements" },
   { label: "Lab", href: "/lab" },
   { label: "Uses", href: "/uses" },
   { label: "Contact", href: "/contact" },

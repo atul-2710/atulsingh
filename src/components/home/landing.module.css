@@ -94,8 +94,7 @@
 .heading {
   max-width: 100%;
   margin: 0;
-  overflow: hidden;
-  padding: 0.05em 0.05em 0.15em 0;
+  padding: 0.1em 0.1em 0 0;
   font-family: var(--font-ink), serif;
   font-size: clamp(3.25rem, 13vw, 12rem);
   font-weight: 400;
@@ -105,6 +104,8 @@
 
 .heading span {
   display: block;
+  margin-bottom: -0.15em;
+  padding: 0 0.1em 0.35em 0;
   background: linear-gradient(100deg, #f4faf7 20%, #8fb8a6 40%, #3ee6a0 60%, #e9f3ee 80%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -183,4 +184,38 @@
   to {
     transform: translate3d(8%, -5%, 0) scale(1.1);
   }
+}
+
+/* Light theme: morning mist instead of night. */
+:global(html.light) .scene {
+  color-scheme: light;
+  color: #0b1f16;
+  background: radial-gradient(ellipse at 70% 10%, #bfe4d1 0%, #e2efe7 45%, #f2f5f1 85%);
+}
+
+:global(html.light) .meta,
+:global(html.light) .info {
+  color: #2f5443;
+}
+
+:global(html.light) .time {
+  color: #0a6a45;
+}
+
+:global(html.light) .heading span {
+  background-image: linear-gradient(100deg, #04140d 20%, #175a3e 45%, #0a7a4f 60%, #04140d 80%);
+}
+
+:global(html.light) .serpent {
+  stroke: rgb(10 106 69 / 0.35);
+}
+
+:global(html.light) .primaryAction {
+  background: linear-gradient(120deg, #0a6a45, #14785a);
+  color: #fff;
+}
+
+:global(html.light) .secondaryAction {
+  border-color: rgb(10 60 40 / 0.3);
+  background: rgb(255 255 255 / 0.75);
 }

@@ -62,7 +62,8 @@ export function DreamCanvas({ className }: { className?: string }) {
         }
 
         context.globalAlpha = 0.35 + 0.45 * Math.abs(Math.sin(now / 900 + mote.phase));
-        context.fillStyle = mote.size > 2.4 ? "#dfe9e6" : "#5ff0b0";
+        const light = document.documentElement.classList.contains("light");
+        context.fillStyle = light ? "#0f7a52" : mote.size > 2.4 ? "#dfe9e6" : "#5ff0b0";
         context.shadowColor = context.fillStyle;
         context.shadowBlur = 10;
         context.beginPath();

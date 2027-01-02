@@ -1,0 +1,111 @@
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  color: #f4fbf7;
+  background: #07120d;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #3ee6a0 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, #7c3aed 0%, transparent 50%),
+    linear-gradient(135deg, #06291c, #0b1020);
+  background-size: 140% 140%;
+  animation: flow 12s ease-in-out infinite alternate;
+}
+
+.github {
+  background: radial-gradient(circle at 100% 0%, #0f5c3f, #06140e 60%);
+}
+
+.leetcode {
+  background: radial-gradient(circle at 100% 0%, #7a4a0a, #140e05 60%);
+}
+
+.hackerrank {
+  background: radial-gradient(circle at 100% 0%, #3b1f7a, #0d0a1a 60%);
+}
+
+.title {
+  font-family: var(--font-ink), serif;
+  font-size: clamp(3rem, 11vw, 8rem);
+  line-height: 1.15;
+}
+
+.heading {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.number {
+  font-family: var(--font-portfolio-mono), monospace;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.flame {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+.scroll {
+  overflow-x: auto;
+  padding-block: 0.5rem;
+}
+
+.grid {
+  display: grid;
+  width: max-content;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 0.8rem);
+  grid-auto-columns: 0.8rem;
+  gap: 0.25rem;
+}
+
+.cell {
+  border-radius: 0.2rem;
+  opacity: var(--level);
+  animation: pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.badge {
+  min-width: 10rem;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.stars {
+  color: #fbbf24;
+  letter-spacing: 0.15em;
+}
+
+.locked {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+@keyframes flow {
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes flicker {
+  to {
+    transform: scale(1.15, 0.92) rotate(4deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
